@@ -17,7 +17,7 @@ First, I did the following (from [picotech website]( https://www.picotech.com/do
 
 `sudo apt-get install picoscope`
 
-Next we need to update the udev rules so the picoscope is identified properly when it is plugged into the machine.  We will assign each picoscope a symbolic device name that will be used by Labrad to connect to the correct usb port.  Hard-coding the USB port number into the labrad code is a bad idea because it can change when the device is unplugged or when the computer is restarted.
+Next I decided to update the udev rules so the picoscope is identified properly when it is plugged into the machine.  I assigned each picoscope a symbolic device name assuming that Labrad would need this device name to connect to the correct usb port.  Hard-coding a USB port number into code is a bad idea because it can change when he device is unplugged or when the computer is restarted.
 
 Open the udev rule file:
 `sudo gedit /etc/udev/rules.d/95-pico.rules`
@@ -47,3 +47,5 @@ Now we should be able to see the picoscope symlinks show up in the devices folde
 Finally, I installed the [pico-python](https://github.com/colinoflynn/pico-python) package for communicating with the picoscope though python.  Ross' code uses this package.
 
 `sudo pip install picoscope`
+
+Looking at the pico-python package, it appears that the code already has the functionality that it can look through all devices and connect to a device according to its serial number, so my udev rules might not be strictly necessary for interfacing with Labrad.  Still I generally think it's good practice to always specify device-specific udev rules.
