@@ -49,3 +49,8 @@ Finally, I installed the [pico-python](https://github.com/colinoflynn/pico-pytho
 `sudo pip install picoscope`
 
 Looking at the pico-python package, it appears that the code already has the functionality that it can look through all devices and connect to a device according to its serial number, so my udev rules might not be strictly necessary for interfacing with Labrad.  Still I generally think it's good practice to always specify device-specific udev rules.
+
+
+**Configuring the Labrad picoscope server**
+
+Ross seems to have hacked the pico-python package to add the functionality for searching for and identifying all picoscopes and returning their serial numbers.  This function is called when the labrad server is initiallized. Rather than hacking the yecookiemonster pico-python package, I decided to tweak the server code slightly.  It now opens a txt file which has the 
