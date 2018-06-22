@@ -24,11 +24,18 @@ Open the udev rule file:
 
 Set the following udev rules:
 
-`ATTRS{idVendor}=="0ce9", ATTRS{idProduct}=="1019", MODE="664", GROUP="pico", SYMLINK+="picoscope5000"
-ATTRS{idVendor}=="0ce9", ATTRS{idProduct}=="1213", MODE="664", GROUP="pico", SYMLINK+="picoscope3000"`
+`ATTRS{idVendor}=="0ce9", ATTRS{idProduct}=="1019", MODE="664", GROUP="pico", SYMLINK+="picoscope5000"`
+
+`ATTRS{idVendor}=="0ce9", ATTRS{idProduct}=="1213", MODE="664", GROUP="pico", SYMLINK+="picoscope3000"`
 
 Note that these are modified from the default udev rule that is set when the manufacturer package is installed:
 
 `ATTRS{idVendor}=="0ce9", MODE="664", GROUP="pico"`
 
-The default udev rule is generic does not specify the idProduct (ie which type of picoscope) so any picoscope will be identified, but one cannot immediately tell them apart from one another.  Unfortunately this means that if we purchase a different type of picoscope (say a picoscope 2000), it won't work until someone adds a new udev rule.  Also if we purchase an additional picoscope of the same type (say another 3000 series) we'll need to add an additional attribute to the udev rule (the device serial number, for example) and specify different symlinks for each picoscope so Labrad can tell them apart easily.
+The default udev rule is generic does not specify the idProduct (ie which type of picoscope) so any picoscope will be identified, but one cannot immediately tell them apart from one another.  Unfortunately this means that if we purchase a different type of picoscope (say a picoscope 2000), it won't work until someone adds a new udev rule with the correct product ID.  To find the product ID:
+
+`lsusb -v | less`
+
+And scroll down until you find the usb entry for the picoscope.
+
+Also if we purchase an additional picoscope of the same type (say another 3000 series) we'll need to add an additional attribute to the udev rule (the device serial number, for example) so we can tell them apart and specify different symlinks for each picoscope so Labrad can find both easily.
