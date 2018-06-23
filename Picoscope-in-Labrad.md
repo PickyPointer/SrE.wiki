@@ -53,5 +53,7 @@ Looking at the pico-python package, it appears that the code already has the fun
 
 **Configuring the Labrad picoscope server**
 
-Ross seems to have hacked the pico-python package to add the functionality for searching for and identifying all picoscopes and returning their serial numbers.  This function is called when the labrad server is initiallized. Rather than hacking the yecookiemonster pico-python package, I decided to tweak the server code slightly.  It now opens a txt file which has a list of the serial numbers of all picoscopes connected to the computer. 
-**NOTE: this file needs to be updated when new picoscopes are added to the system.**
+Ross seems to have hacked the pico-python package to add the functionality for searching for and identifying all picoscopes and returning their serial numbers.  This function is called when the labrad server is initiallized. Rather than hacking the yecookiemonster pico-python package, I decided to tweak the server code slightly.  It now opens a text file which contains the serial numbers of all picoscopes connected to the computer. 
+**NOTE: this file needs to be updated when new picoscopes are added to the system.**  
+
+
