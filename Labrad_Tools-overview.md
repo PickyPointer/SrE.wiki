@@ -21,5 +21,5 @@ We will walk through how to configure and run the appropriate labrad servers usi
 
 A schematic for our setup is shown above.  For the purposes of demonstrating the functionality of the _Labrad_tools_ package, we've chosen to spread this very simple experiment across three different computers.  One machine, yecookiemonster, is hosting the Labrad Manager.  The Labrad Manager is not a part of the _Labrad_tools_ package.  Rather it is an integral part of Labrad itself.  First, Labrad was installed on yecookiemonster and the computer was configured to start the Labrad Manager at bootup.  For more details, see the wiki page:  [[Installing the labrad manager |Installing the labrad manager]].  Note that the DDS for steering our clock frequency is plugged into yecookiemonster.  We have an additional hardware computer yeelmo which is connected to our picoscope and the ttl sequencer box.  Finally we interface with the experiment using one of our data analysis computers, yebigbird.
 
-Each
+Our experiment is controlled via a collection of Labrad servers running on all three machines.  The Labrad Manager orchestrates all communication between the various servers.  The _Labrad_tools_ package is written in python and communicates with the Labrad Manager using the [pylabrad](https://github.com/labrad/pylabrad) library
 
