@@ -28,4 +28,15 @@ Our experiment is controlled via a collection of Labrad servers running on all t
 
 3. Conductor:  This is the single most important server.  It handles reading/writing values to all devices each experimental cycle.
 
-We will now discuss each server in turn and 
+All of these server classes inherit from the _LabradServer_ class in pylabrad.  An example template showing how to define a child class for _LabradServer_ is shown [here](https://github.com/labrad/pylabrad/blob/master/labrad/servers/server_template.py).  The methods shown in this template class are generic functions in the _LabradServer_ class that we can overwrite when defining the child class.  For most servers discussed here in _Labrad_tools_ only the initServer method is overwritten.  This method is always called when the server is started.
+
+We will now discuss each server class in turn and describe how they must be configured to run the desired hardware and experimental sequence.
+
+## HardwareInterfaceServer
+
+### serialServer
+
+### OKFPGAServer
+
+### picoscopeServer
+
