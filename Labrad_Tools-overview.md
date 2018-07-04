@@ -17,3 +17,5 @@ We will walk through how to configure and run the appropriate labrad servers usi
 ## Experimental layout
 
 [[images/LabradSchematic.png]]
+
+For the purposes of demonstrating the functionality of the _Labrad_tools_ package, we've chosen to spread this very simple experiment across three different computers.  One machine, yecookiemonster, is hosting the Labrad Manager.  The Labrad Manager is not a part of the _Labrad_tools_ package.  Rather it is an integral part of Labrad itself.  First, Labrad was installed on yecookiemonster and the computer was configured to start the Labrad Manager at bootup.  For more details, see the wiki page:  [[ | ]]
