@@ -6,5 +6,14 @@ As an introduction to _Labrad_tools_ this wiki page will walk through an example
 
 # Detailed Example
 
+In this example, we will setup a simple experiment with the goal of performing a clock scan to scan out our line.  For this purpose, Labrad will only need to communicate with three hardware devices:
+
+1. An RF source (DDS) for steering the clock laser frequency
+2. A TTL box for controlling our shutters and triggering other hardware at specific times.
+3. A picoscope for reading out the fluorescence signal during our excited state fraction measurement.
+
+We will walk through how to configure and run the appropriate labrad servers using the _Labrad_tools_ package.  
+
 ## Experimental layout
 
+[[images/LabradSchematic.png]]
