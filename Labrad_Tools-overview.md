@@ -260,12 +260,20 @@ Most of the remaining methods in this class are @setting methods for sending spe
  
 Note that the @setting index here starts with 2.  This is because index 0 and 1 are already defined in the parent class and we don't want to overwrite them.  It is OK to skip index numbers, but one should never use the same index twice.  The disconnect method is straightforward.  It grabs the selected interface stored in c and closes its serial connection.  The baudrate method uses the pySerial function setBaudrate through the call_if_available method in the HardwareInterfaceServer class to set the baudrate of the serial device.
 
-The remaining two hardware interface servers used in this experiment are very similar.  We will provide some quick facts about both but refer the reader to separate wiki pages for a detailed description of each class.
+The remaining two hardware interface servers used in this experiment are very similar to the SerialServer.  We will provide some quick facts about both but refer the reader to separate wiki pages for a detailed description of each class.
 
 ### PicoscopeServer
 
 The PicoscopeServer uses the _picoscope_ python library provided by picotech.  For information on installing this library see this wiki page: [[Picoscope in Labrad |Picoscope in Labrad]].  The @settings functions in this class are simply wrappers for the various functions in the _picoscope_ library.  For more details on the member functions in this class see the wiki page [[PicoscopeServer|PicoscopeServer]].
 
 ### OKFPGAServer
+
+Fill this in later
+
+### Example: Talking to a picoscope over Labrad
+
+In this section, we'll show how to communicate with a picoscope through its HardwareInterfaceServer.  During normal experimental operation, one probably wouldn't access the low-level communication servers directly.  Nonetheless it is a useful exercise for familiarizing onesself with Labrad.  The first step is to start the PicoscopeServer on the computer that is connected to the picoscope.  On yeelmo, navigate to the labrad_tools/picoscope_server/ directory then start the server:
+
+`python picoscope_server.py` 
 
 
