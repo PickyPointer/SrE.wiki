@@ -170,7 +170,7 @@ One last aspect of this template class is worth noting:  The context variable c.
 ## HardwareInterfaceServer
 Now that we've introduced the layout of the experiment and the basic structure of our labrad servers, we will go through each class of server and explain their functionality.  
 
-We begin with the hardware interface server class.  These servers handle low-level communication with specific classes of devices.  Each child class which inherits the HardwareInterfaceServer class essentially takes a python library for communicating with a type of hardware and creates a wrapper for using that communication library through Labrad.  For example, _serialServer_ is a class for communicating to serial devices through Labrad using the pySerial library.  The generic HardwareInterfaceServer class is defined above.
+We begin with the hardware interface server class.  These servers handle low-level communication with specific classes of devices.  Each child class which inherits the HardwareInterfaceServer class essentially takes a python library for communicating with a type of hardware and creates a wrapper for using that communication library through Labrad.  For example, _serialServer_ is a class for communicating to serial devices through Labrad using the pySerial library.  The generic HardwareInterfaceServer class is included below.
 
 ```python
 from labrad.server import LabradServer, setting
@@ -223,17 +223,37 @@ class HardwareInterfaceServer(LabradServer):
 
     @setting(1, address='s', returns='s')
     def select_interface(self, c, address):
+        """Select a specific interface"
         self.refresh_available_interfaces()
         if address not in self.interfaces:
             message = c['address'] + 'is unavailable'
             raise Exception(message)
         c['address'] = address
         return c['address'] 
-'''
+```
+Recall from the previous section that the initServer method is called after the server connects to the Labrad Manager.  The initServer method calls the refresh_available_interfaces method which determines what devices are connected to the computer running the server and loads these devices into a dict called interfaces.  Subsequently, other labrad servers can communicate with these devices.
 
-### picoscopeServer
+Note that, for some of these methods, a decorator @setting appears before the method definition.  A method needs a @setting decorator to be accessible through Labrad over the network.  Each setting must be given a unique number which appears as its first argument.  Any child class defining additional @setting methods must choose different numbers from those that have already been assigned to methods in the parent class.  We will elaborate on these points further when we discuss the subclasses.
+
+The list_interfaces and select_interface methods are available through Labrad.  The list_interfaces method returns a list of devices which the HardwareInterfaceServer is connected to.  The select_interface method establishes a connection to a specific hardware device.  This works by writing the device address to the context variable c.  Any other method in the parent or child class which passes c as an argument will subsequently know which device to talk to. 
+
+The other important method here is call_if_available.  This method is our generic method for calling functions from the python library being used to talk to our experimental haradware with some built-in protections to make sure that the device is available for communication.  One line in call_if_available uses the getattr function which one may not be familiar with.  The line
+
+```python
+ans = getattr(interface, f)(*args, **kwargs)
+```
+should be read as 
+```python
+ans = interface.f(*args, **kwargs)
+```
+
+This allows us to call specific functions from the python communication library with the function name f passed as a string.  If one decides to input keyword arguments they must be specified as dicts {paramater_name: paramater_value}.  
 
 ### serialServer
+
+In this example experiment we have a DDS board which is controlled by a microcontroller.  That microcontroller is connected to yecookiemonster over usb.  We must run an instance of the serialServer class on yecookiemonster in order to be able to communicate with the microcontroller.  The serialServer class is included below
+
+### picoscopeServer
 
 ### OKFPGAServer
 
