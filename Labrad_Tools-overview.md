@@ -249,9 +249,9 @@ ans = interface.f(*args, **kwargs)
 
 This allows us to call specific functions from the python communication library with the function name f passed as a string.  If one decides to input keyword arguments they must be specified as dicts {paramater_name: paramater_value}.  
 
-### serialServer
+### SerialServer
 
-In this example experiment we have a DDS board which is controlled by a microcontroller.  That microcontroller is connected to yecookiemonster over usb.  We must run an instance of the serialServer class on yecookiemonster in order to be able to communicate with the microcontroller.  For the sake of brevity, I will not include the entire serialServer class in the text, but simply highlight a few methods.  First up are the refresh_available_interfaces and get_interface methods
+In this example experiment we have a DDS board which is controlled by a microcontroller.  That microcontroller is connected to yecookiemonster over usb.  We must run an instance of the SerialServer class on yecookiemonster in order to be able to communicate with the microcontroller.  All communication is carried out using the pyserial library.  For the sake of brevity, I will not include the entire serialServer class in the text, but simply highlight a few methods.  First up are the refresh_available_interfaces and get_interface methods
 
 ```python
 class SerialServer(HardwareInterfaceServer):
@@ -291,7 +291,9 @@ class SerialServer(HardwareInterfaceServer):
             sleep(2)
         return interface
 ```
+both of these methods override the versions in the HardwareInterfaceServer class.  The refresh_available_interfaces method first enumerates all available serial ports on the host computer and then verifies that it can connect with each serial device using the pySerial library.  The interfaces dict is populated with key:value where the key is the serial port and the value is a pySerial object.  The get_interface method opens the a serial connection with the hardware device that was selected using the select_interface method in the parent class (see the previous section).
 
+Let's now take a look
  
 ### picoscopeServer
 
