@@ -264,7 +264,7 @@ The remaining two hardware interface servers used in this experiment are very si
 
 ### PicoscopeServer
 
-The PicoscopeServer is a wrapper for the _picoscope_ python library provided by picotech.  For information on installing this library, see this wiki page: [[ | ]]
+The PicoscopeServer uses the _picoscope_ python library provided by picotech.  For information on installing this library see this wiki page: [[Picoscope in Labrad |Picoscope in Labrad]].  The @settings functions in this class are simply wrappers for the various functions in the _picoscope_ library.  For more details on the member functions in this class see the wiki page [[PicoscopeServer|PicoscopeServer]].
 
 ### OKFPGAServer
 
