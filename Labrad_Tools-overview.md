@@ -251,8 +251,48 @@ This allows us to call specific functions from the python communication library 
 
 ### serialServer
 
-In this example experiment we have a DDS board which is controlled by a microcontroller.  That microcontroller is connected to yecookiemonster over usb.  We must run an instance of the serialServer class on yecookiemonster in order to be able to communicate with the microcontroller.  The serialServer class is included below
+In this example experiment we have a DDS board which is controlled by a microcontroller.  That microcontroller is connected to yecookiemonster over usb.  We must run an instance of the serialServer class on yecookiemonster in order to be able to communicate with the microcontroller.  For the sake of brevity, I will not include the entire serialServer class in the text, but simply highlight a few methods.  First up are the refresh_available_interfaces and get_interface methods
 
+```python
+class SerialServer(HardwareInterfaceServer):
+    """Provides access to hardware's serial interface """
+    name = '%LABRADNODE%_serial'
+
+    def refresh_available_interfaces(self):
+        if sys.platform.startswith('win32'):
+            addresses = ['COM{}'.format(i) for i in range(1, 30)]
+        else:
+            addresses = [cp[0] for cp in serial.tools.list_ports.comports()]
+        
+        for address in addresses:
+            if address in self.interfaces.keys():
+                try:
+                    self.interfaces[address].isOpen()
+                except:
+                    print '{} unavailable'.format(address)
+                    del self.interfaces[address]
+            else:
+                try:
+                    ser = Serial(address)
+                    ser.setTimeout(0)
+                    ser.close()
+                    self.interfaces[address] = ser
+                    print '{} available'.format(address)
+                except Exception, e:
+                    pass
+#                    print 'trouble with address {} ...'.format(address)
+#                    print e
+        
+    def get_interface(self, c):
+        interface = super(SerialServer, self).get_interface(c)
+        if not interface.isOpen():
+            interface.open()
+            # for arduino, should require opt in somehow
+            sleep(2)
+        return interface
+```
+
+ 
 ### picoscopeServer
 
 ### OKFPGAServer
