@@ -276,4 +276,9 @@ In this section, we'll show how to communicate with a picoscope through its Hard
 
 `python picoscope_server.py` 
 
+In the future we can configure yeelmo to start its labrad servers automatically.  See the wiki page [[Configuring Labrad Nodes|Configuring Labrad Nodes]] for details on how to do this.  Now that the server is running on yeelmo and the Labrad Manager is running on yecookiemonster, we should be able to talk to our device from yebigbird provided that it has been set up to talk to the correct Labrad Manager (see wiki page [[Configuring a new computer|Configuring a new computer]]).  We begin by opening a python terminal on yebigbird, importing the pylabrad library, and opening a connection to the Labrad Manager.
 
+```python
+import labrad
+cxn = labrad.connect()
+```
