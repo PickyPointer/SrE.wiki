@@ -191,7 +191,7 @@ should be read as
 ans = interface.f(*args, **kwargs)
 ```
 
-This allows us to call specific functions from the python communication library with the function name f passed as a string.  If one decides to input keyword arguments they must be specified as dicts {paramater_name: paramater_value}.  
+This allows us to call specific functions from the python communication library with the function name f passed as a string.  If one decides to input keyword arguments they must be specified as dict entries {paramater_name: paramater_value}.  
 
 ### SerialServer
 
@@ -237,9 +237,34 @@ class SerialServer(HardwareInterfaceServer):
 ```
 both of these methods override the versions in the HardwareInterfaceServer class.  The refresh_available_interfaces method first enumerates all available serial ports on the host computer and then verifies that it can connect with each serial device using the pySerial library.  The interfaces dict is populated with key:value where the key is the serial port and the value is a pySerial object.  The get_interface method opens the a serial connection with the hardware device that was selected using the select_interface method in the parent class (see the previous section).
 
-The remainder of the methods in this class are @setting methods for sending specific serial commands to the device.  I won't describe all of the methods in detail.  Instead I'll refer you to a wiki page [[SerialServer |SerialServer]] Let's now take a look at the first @setting method in this class to get an idea of how they operate.
+Most of the remaining methods in this class are @setting methods for sending specific serial commands to the device.  I won't describe all of the methods in detail.  Instead I'll refer you to a wiki page which provides additional documentation for this class: [[SerialServer |SerialServer]]. Let's now take a look at the first @setting method in this class to get an idea of how they operate.
+
+```python
+    @setting(2, returns='b')
+    def disconnect(self, c):
+        self.refresh_available_interfaces()
+        if c['address'] not in self.interfaces:
+            raise Exception(c['address'] + 'is unavailable')
+        interface = self.get_interface(c)
+        interface.close()
+        del c['address']
+        return True
+
+    @setting(3, baudrate='w', returns='w')
+    def baudrate(self, c, baudrate=None):
+        if baudrate is not None:
+            self.call_if_available('setBaudrate', c, baudrate)
+        baudrate = self.call_if_available('getBaudrate', c)
+        return baudrate
+```
  
-### picoscopeServer
+Note that the @setting index here starts with 2.  This is because index 0 and 1 are already defined in the parent class and we don't want to overwrite them.  It is OK to skip index numbers, but one should never use the same index twice.  The disconnect method is straightforward.  It grabs the selected interface stored in c and closes its serial connection.  The baudrate method uses the pySerial function setBaudrate through the call_if_available method in the HardwareInterfaceServer class to set the baudrate of the serial device.
+
+The remaining two hardware interface servers used in this experiment are very similar.  We will provide some quick facts about both but refer the reader to separate wiki pages for a detailed description of each class.
+
+### PicoscopeServer
+
+The PicoscopeServer is a wrapper for the _picoscope_ python library provided by picotech.  For information on installing this library, see this wiki page: [[ | ]]
 
 ### OKFPGAServer
 
