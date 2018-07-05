@@ -110,10 +110,12 @@ The methods shown in this template class are generic methods in the _LabradServe
 
 At the bottom of this code are a few lines which first create an instance of the child class and then starts the server using labrad.util.runServer from pylabrad.  This establishes a connection with the Labrad Manager, runs the initialization methods in the parent class _LabradServer_, and finally runs the initServer method in the child class.
 
-One last aspect of this template class is worth noting:  The context variable c.  Although the two methods for modifying c shown in the template aren't used in _Labrad_tools_ the context variable c is itself heavily used.  **Ross: Could you add a bit more information about what c contains and where in pylabrad it is defined?**
+One last aspect of this template class is worth noting:  The context variable c.  Although the two methods for interacting with c shown in the template aren't used in _Labrad_tools_ the context variable c is itself heavily used.  **Ross: Could you add a bit more information about what c contains and when/where it is defined?**
 
 ## HardwareInterfaceServer
+Now that we've introduced the layout of the experiment and the basic structure of our labrad servers, we will go through each class of server and explain their functionality.  
 
+We begin with the hardware interface server class.  These servers handle low-level communication with specific classes of devices.  Each child class which inherits the HardwareInterfaceServer class essentially takes a python library for communicating with a type of hardware and creates a wrapper for using that communication library through Labrad.
 
 ### serialServer
 
