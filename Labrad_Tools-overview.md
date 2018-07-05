@@ -116,6 +116,7 @@ One last aspect of this template class is worth noting:  The context variable c.
 Now that we've introduced the layout of the experiment and the basic structure of our labrad servers, we will go through each class of server and explain their functionality.  
 
 We begin with the hardware interface server class.  These servers handle low-level communication with specific classes of devices.  Each child class which inherits the HardwareInterfaceServer class essentially takes a python library for communicating with a type of hardware and creates a wrapper for using that communication library through Labrad.  For example, _serialServer_ is a class for communicating to serial devices through Labrad using the pySerial library.  The generic HardwareInterfaceServer class is defined above.
+
 '''python
 from labrad.server import LabradServer, setting
 
