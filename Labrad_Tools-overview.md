@@ -237,7 +237,7 @@ class SerialServer(HardwareInterfaceServer):
 ```
 both of these methods override the versions in the HardwareInterfaceServer class.  The refresh_available_interfaces method first enumerates all available serial ports on the host computer and then verifies that it can connect with each serial device using the pySerial library.  The interfaces dict is populated with key:value where the key is the serial port and the value is a pySerial object.  The get_interface method opens the a serial connection with the hardware device that was selected using the select_interface method in the parent class (see the previous section).
 
-Let's now take a look
+The remainder of the methods in this class are @setting methods for sending specific serial commands to the device.  I won't describe all of the methods in detail.  Instead I'll refer you to a wiki page [[SerialServer |SerialServer]] Let's now take a look at the first @setting method in this class to get an idea of how they operate.
  
 ### picoscopeServer
 
