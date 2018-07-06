@@ -364,8 +364,6 @@ For all devices where device.autoload = True, the device classes are imported, a
 
 We note that there is a new decorator being used: @inlineCallbacks.  This is required for a method to be available over the network.  **Ross: why are these necessary here?**
 
-
-
 ```python
     @inlineCallbacks 
     def terminate_device(self, device_name):
@@ -445,6 +443,36 @@ We note that there is a new decorator being used: @inlineCallbacks.  This is req
 
 ```
 
-The remaining methods are just helper functions for interfacing with the device objects.  They are very similar to those found in the HardwareInterface class.  Again, any methods with the @settings decorator are available through Labrad.
+The remaining methods are just helper functions for interfacing with the device objects.  They are very similar to those found in the HardwareInterfaceServer class.  Again, any methods with the @settings decorator are available through Labrad.  Like select_interface in HardwareInterfaceServer, the select_device method is once again responsible for setting the context variable c.  This time it loads the selected Device object into a dict {device_name:device} which is passed to all other helper functions so they know which device to communicate with.
 
-The device servers 
+To complete our discussion of the DeviceServer, we will also introduce the generic Device class.  We will use this template class to define device classes for each type of hardware we want to control with our device servers.
+
+```python
+def import_device(device_name):
+    try:
+        module_path = 'devices.{}'.format(device_name)
+        device_class_name = '__device__'
+        module = __import__(module_path, fromlist=[device_class_name])
+        reload(module)
+        device = getattr(module, device_class_name)
+        device.name = device_name
+        return device
+    except Exception as e:
+        print e
+        print 'invalid device in ./devices/{}'.format(device_name)
+
+class Device(object):
+    autostart = False
+    update_parameters = []
+    
+    def initialize(self):
+        pass
+
+    def terminate(self):
+        pass
+
+    @inlineCallbacks
+    def connect_labrad(self):
+        connection_name = '{} - {}'.format(self.device_server_name, self.name)
+        self.cxn = yield connectAsync(name=connection_name)
+```
