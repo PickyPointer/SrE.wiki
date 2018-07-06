@@ -276,9 +276,47 @@ In this section, we'll show how to communicate with a picoscope through its Hard
 
 `python picoscope_server.py` 
 
-In the future we can configure yeelmo to start its labrad servers automatically.  See the wiki page [[Configuring Labrad Nodes|Configuring Labrad Nodes]] for details on how to do this.  Now that the server is running on yeelmo and the Labrad Manager is running on yecookiemonster, we should be able to talk to our device from yebigbird provided that it has been set up to talk to the correct Labrad Manager (see wiki page [[Configuring a new computer|Configuring a new computer]]).  We begin by opening a python terminal on yebigbird, importing the pylabrad library, and opening a connection to the Labrad Manager.
+In the future we can configure yeelmo to start its labrad servers automatically.  See the wiki page [[Configuring Labrad Nodes|Configuring Labrad Nodes]] for details on how to do this.  Now that the server is running on yeelmo and the Labrad Manager is running on yecookiemonster, we should be able to talk to our device from yebigbird provided that it has been set up to talk to the correct Labrad Manager (see wiki page [[Configuring a new computer|Configuring a new computer]]).  We begin by opening a python terminal on yebigbird, importing the pylabrad library, and opening a connection to the Labrad Manager over the network.
 
 ```python
-import labrad
-cxn = labrad.connect()
+> import labrad
+> cxn = labrad.connect()
 ```
+Next, we'll select the desired piece of hardware. We're going to talk to a picoscope with serial number = "FP648/023".  
+
+```python
+> cxn.yeelmo_picoscope.list_interfaces()
+['FP648/023']
+> cxn.yeelmo_picoscope.select_interface('FP648/023')
+```
+Note that in order to call member functions from the picoscope server, we needed to tell the Labrad Manager which server we wanted to talk to.  The name of the server is stored in PicoscopeServer.name.  From picoscope_server.py we find the naming convention specified in the server class definition:
+
+```python
+class PicoscopeServer(HardwareInterfaceServer):
+    """Provides access to picoscopes """
+    name = '%LABRADNODE%_picoscope'
+```
+Here, %LABRADNODE% just the computer name on which the server is running: yeelmo.  Now that we've selected the picoscope we wish to communicate with we can send it a command.  First, let's configure channel A of our picoscope to be AC coupled with a voltage range of 1V.  
+
+```python
+> cxn.yeelmo_picoscope.set_channel('A','AC',1.0,1,True)
+```
+Now let's configure it to take 100 seconds of data at a 1kHz sampling rate
+
+```python
+> cxn.yeelmo_picoscope.set_sampling_frequency(100,1000)
+```
+Let's take some data
+```python
+> cxn.yeelmo_picoscope.run_block()
+```
+
+When you are entering these method calls don't include keywords.  For example cxn.yeelmo_picoscope.set_sampling_frequency(duration = 100,frequency= 1000) will not work.  This seems to be a bug in _labrad_tools_
+
+We're done, lets close the connection
+
+```python
+> cxn.close()
+```
+
+## DeviceServer class
