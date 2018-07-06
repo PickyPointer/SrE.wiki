@@ -477,7 +477,9 @@ class Device(object):
         self.cxn = yield connectAsync(name=connection_name)
 ```
 
-The helper function import_device loads the device module in the ./devices/ subfolder and is used by DeviceServer.initialize_device.  Here the Device class is left completely generic other than a fairly straightforward method for connecting the device to the Labrad Manager.  Once again we include the decorator @inlineCallbacks because we are using the method twisted.connectAsync.  This decorator is typically needed for function calls from the [twisted](https://github.com/twisted/twisted) library.
+The helper function import_device loads the device module in the ./devices/ subfolder and is used by DeviceServer.initialize_device.  Here the Device class is left completely generic other than a fairly straightforward method for connecting the device to the Labrad Manager.  
+
+Once again we include the decorator @inlineCallbacks for Device.connect_labrad because we are using the method twisted.connectAsync.  This decorator is typically needed for function calls from the [twisted](https://github.com/twisted/twisted) library.  Since the device is initialized by DeviceServer.initialize_device which in turn is called by DeviceServer.initServer, both of those methods also require the @inlineCallbacks decorator.
 
 Now that we've introduced the parent classes, we'll now discuss the device servers used in this experiment and their corresponding device classes.
 
