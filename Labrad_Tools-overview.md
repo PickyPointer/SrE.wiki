@@ -315,7 +315,9 @@ When you are entering these method calls don't include keywords.  For example cx
 
 ## DeviceServer class
 
-Now that we understand and can run our hardware interface servers we will now turn our attention to the device server class.  Like HardwareInterfaceServer, DeviceServer inherits the LabradServer class.  As discussed previously, the device servers handle high-level communication with our hardware devices.  They communicate with the appropriate hardware interface servers as needed.
+Now that we understand and can run our hardware interface servers we will now turn our attention to the device servers.  As discussed previously, the device servers handle high-level communication with our hardware devices.  They communicate with the appropriate hardware interface servers as needed.
+
+We'll begin by looking at the DeviceServer class. Like HardwareInterfaceServer, DeviceServer inherits the LabradServer class and is the parent class for all of our device servers.  Let's go through the code piece-by-piece to understand how it works.  we'll start with the first three methods
 
 ```python
 class DeviceServer(LabradServer):
@@ -355,7 +357,10 @@ class DeviceServer(LabradServer):
         except Exception as e:
             print e
             print 'unable to initialize device {}'.format(device_name)
+```
+As is the case for all classes inheriting the LabradServer class, the initServer method is called when the server is started.  initServer calls the get_configured_devices method which looks in the ./devices subfolder and reads at each python file to find the name of the device class defined within (the device class name is assigned to the __device__ variable at the bottom of each device file).  For all devices where device.autoload = True, the devices are then 
 
+```python
     @inlineCallbacks 
     def terminate_device(self, device_name):
         if device_name not in self.devices:
