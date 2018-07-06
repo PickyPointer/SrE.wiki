@@ -483,5 +483,11 @@ Once again we include the decorator @inlineCallbacks for Device.connect_labrad b
 
 Now that we've introduced the parent classes, we'll now discuss the device servers used in this experiment and their corresponding device classes.
 
+## rfServer and the AD9854 device
+
+To steer our clock laser frequency, we need to be able to adjust the frequency of the RF source for the clock laser AOM.  For this example, we'd like to communicate with an AD9854 DDS.  The serialServer can coordinate sending serial commands to the Arduino which controls the DDS, but we need to define high level functions which can convert human-readable parameters into serial commands.  For this, we will need to define a device class AD9854 with methods that convert real word parameters into serial commands for the Arduino.  We will then create a child class of AD9854 called clockLaser which simply inherits all methods from AD9854 and specifies which server and USB port this particular dds is connected to.
+
+run the rfServer device server an
+
 ## PMTServer and picoscope device
 
