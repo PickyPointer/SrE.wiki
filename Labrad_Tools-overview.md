@@ -358,7 +358,13 @@ class DeviceServer(LabradServer):
             print e
             print 'unable to initialize device {}'.format(device_name)
 ```
-As is the case for all classes inheriting the LabradServer class, the initServer method is called when the server is started.  initServer calls the get_configured_devices method which looks in the ./devices subfolder and reads at each python file to find the name of the device class defined within (the device class name is assigned to the __device__ variable at the bottom of each device file).  For all devices where device.autoload = True, the devices are then 
+As is the case for all classes inheriting the LabradServer class, the initServer method is called when the server is started.  initServer calls the _get_configured_devices_ method which looks at the python files in the ./devices subfolder and reads off the name of each device (the device class name is assigned to the `__device__` variable at the bottom of each device file).
+
+For all devices where device.autoload = True, the device classes are imported, an instance of the class is created and then initialized, and the device objects are loaded into the self.devices dictionary with entries of the form {device_name: deviceObject}.  We will discuss the Device objects in more detail momentarily. 
+
+We note that there is a new decorator being used: @inlineCallbacks.  This is required for a method to be available over the network.  **Ross: why are these necessary here?**
+
+
 
 ```python
     @inlineCallbacks 
@@ -390,7 +396,7 @@ As is the case for all classes inheriting the LabradServer class, the initServer
         Returns:
             json dumped dict
             {
-                'active': active_devices,
+                'active': active_devices,et_configured_devices
                 'configured': configured_devices,
             }
             where active_devices is list of names of running devices
@@ -438,3 +444,7 @@ As is the case for all classes inheriting the LabradServer class, the initServer
         yield self.initialize_device(device_name)
 
 ```
+
+The remaining methods are just helper functions for interfacing with the device objects.  They are very similar to those found in the HardwareInterface class.  Again, any methods with the @settings decorator are available through Labrad.
+
+The device servers 
