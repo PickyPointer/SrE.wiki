@@ -315,7 +315,7 @@ When you are entering these method calls don't include keywords.  For example cx
 
 ## DeviceServer class
 
-Now that we understand and can run our hardware interface servers we will now turn our attention to the device server class.  Like HardwareInterfaceServer, DeviceServer inherits the LabradServer class
+Now that we understand and can run our hardware interface servers we will now turn our attention to the device server class.  Like HardwareInterfaceServer, DeviceServer inherits the LabradServer class.  As discussed previously, the device servers handle high-level communication with our hardware devices.  They communicate with the appropriate hardware interface servers as needed.
 
 ```python
 class DeviceServer(LabradServer):
