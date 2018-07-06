@@ -362,7 +362,7 @@ As is the case for all classes inheriting the LabradServer class, the initServer
 
 For all devices where device.autoload = True, the device classes are imported, an instance of the class is created and then initialized, and the device objects are loaded into the self.devices dictionary with entries of the form {device_name: deviceObject}.  We will discuss the Device objects in more detail momentarily. 
 
-We note that there is a new decorator being used: @inlineCallbacks.  This is required for a method to be available over the network.  **Ross: why are these necessary here?**
+We note that there is a new decorator being used: @inlineCallbacks.  This is required for a method to be available over the network.  This is necessary for the initServer and initialize_device methods because devices typically need to establish a network connection to the Labrad Manager when they are initialized.  **Ross: is this the correct explanation?**
 
 ```python
     @inlineCallbacks 
@@ -476,3 +476,10 @@ class Device(object):
         connection_name = '{} - {}'.format(self.device_server_name, self.name)
         self.cxn = yield connectAsync(name=connection_name)
 ```
+
+The helper function import_device loads the device module in the ./devices/ subfolder and is used by DeviceServer.initialize_device.  Here the Device class is left completely generic other than a fairly straightforward method for connecting the device to the Labrad Manager.  Once again we include the decorator @inlineCallbacks because we are using the method twisted.connectAsync.  This decorator is typically needed for function calls from the [twisted](https://github.com/twisted/twisted) library.
+
+Now that we've introduced the parent classes, we'll now discuss the device servers used in this experiment and their corresponding device classes.
+
+## PMTServer and picoscope device
+
