@@ -597,8 +597,43 @@ class clockLaser(AD9854):
 __device__ = clockLaser
 ```
 
+Finally, we'll look at the rfServer.  All the rfServer code really does is create wrappers for the get_ and set_ methods of whatever device we've selected with the rfServer.get_selected_device method.  This allows the user (or the Conductor server) to read/change settings of a given device through the rfServer without having to connect to the device directly.  
+```python
+from server_tools.device_server import DeviceServer
+from server_tools.decorators import quickSetting
 
-run the rfServer device server an
+UPDATE_ID = 698034
+
+class RFServer(DeviceServer):
+    """ Provides basic control for RF sources """
+    update = Signal(UPDATE_ID, 'signal: update', 's')
+    name = 'rf'
+
+    @quickSetting(10, 'b')
+    def state(self, c, state=None):
+        """ get or change state """
+
+    @quickSetting(11, 'v')
+    def frequency(self, c, frequency=None):
+        """ get or change frequency """
+
+    @quickSetting(12, 'v')
+    def amplitude(self, c, amplitude=None):
+        """ get or change amplitude """
+
+    @quickSetting(13, 'v')
+    def ramprate(self, c, ramprate=None):
+        """ get or change ramprate """
+    
+    @quickSetting(14, 'v')
+    def offset(self, c, offset=None):
+        """ get or change offset """
+    
+    @setting(17, x='v', y='v', z='i')
+    def linear_ramp(self, c, x=None, y=None, z=None):
+        device = self.get_selected_device(c)
+        yield device.set_linear_ramp(x, y, z)
+```
 
 ## PMTServer and picoscope device
 
