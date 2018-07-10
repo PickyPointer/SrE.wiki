@@ -641,7 +641,7 @@ There's two more things to note about this class definition.  As was done for th
 
 ```python
 > import labrad
-> cxn.labrad_connect()
+> cxn = labrad.connect()
 > cxn.rf.select_device("clockLaser")
 > cxn.rf.frequency(1000)
 ```
@@ -650,6 +650,45 @@ One new thing here is the rfServer.update member.  We won't elaborate on this fo
 
 ## PMTServer and picoscope device
 
+Next up is the PMT server.  We will be reading out our excited state fraction by looking at the PMT signal for in the ground state fluorescence, excited state fluorescence, and the background.  We'll be recording our signal with the picoscope, so we want to set it up to grab a PMT trace during each of the three PMT measurements.  Recall that the PicoscopeServer hardware interface server is a wrapper for the picotech python library which is already fairly high level.  This means that we won't have to do nearly as much work to put the commands in the proper format for the hardware interface server.  Therefore, the device class for the picoscope is much simpler than the AD9845 class:
 
+```python
+class Picoscope(Device):
+    picoscope_server_name = None
+    picoscope_serial_number = None
+    picoscope_duration = None
+    picoscope_frequency = None
+    picoscope_n_capture = None
+    picoscope_trigger_threshold = None # [V]
+    picoscope_timeout = None # [ms]
+
+    records = {}
+    record_names = deque([])
+    max_records = 100
+    
+    @inlineCallbacks
+    def initialize(self):
+        yield self.connect_labrad()
+        self.picoscope_server = yield self.cxn[self.picoscope_server_name]
+        yield self.picoscope_server.select_interface(self.picoscope_serial_number)
+        for channel, settings in self.picoscope_channel_settings.items():
+            yield self.picoscope_server.set_channel(channel, settings['coupling'], 
+                settings['voltage_range'], settings['attenuation'], settings['enabled'])
+        
+        yield self.picoscope_server.set_sampling_frequency(self.picoscope_duration, 
+            self.picoscope_frequency)
+        yield self.picoscope_server.set_simple_trigger('External', 
+            self.picoscope_trigger_threshold, self.picoscope_timeout)
+        _ = yield self.picoscope_server.memory_segments(self.picoscope_n_capture)
+        yield self.picoscope_server.set_no_of_captures(self.picoscope_n_capture)
+
+    @inlineCallbacks
+    def record(self, data_path):
+        yield None
+
+    @inlineCallbacks
+    def retrive(self, record_name, process_name):
+        yield None
+```
 
 ## SequencerServer and the yesr_digital_board device
