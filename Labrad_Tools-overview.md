@@ -635,5 +635,18 @@ class RFServer(DeviceServer):
         yield device.set_linear_ramp(x, y, z)
 ```
 
+At first glance, most of these methods don't actually appear to do anything.  The actual code is buried in the  @quickSetting decorator. This decorator creates a wrapper for the corresponding device method.  As an example, if we've called rfServer.get_selected_device("clockLaser") and then call rfServer.frequency() it will create a wrapper that calls clockLaser.get_frequency().  The appropriate @settings decorator will be added to the wrapper so the method is available through Labrad.  If we instead call rfServer.frequency(1000), it will call the method clockLaser.set_frequency(1000).  Finally, if we call rfServer.offset() it will throw an exception because the clockLaser object doesn't have a get_offset method defined.  The code for the @quickSetting decorator lives in labrad_tools/server_tools/decorators.py file.
+
+There's two more things to note about this class definition.  As was done for the HardwareInterfaceServers, a server name is specified.  When calling methods through a labrad connection, we must specify the name of the server.  However, unlike the HardwareInterfaceServers, we don't need to specify a host computer name.  This is because we only need one rfServer running for the entire experiment to manage all rf devices.  Therefore, if we want to set the frequency of the clock laser to 1 kHz:
+
+```python
+> import labrad
+> cxn.labrad_connect()
+> cxn.rf.get_selected_device("clockLaser")
+> cxn.rf.frequency(1000)
+```
+
+One new thing here is the rfServer.update member.  We won't elaborate on this for now but this class member will be important when we discuss the Conductor server later.
+
 ## PMTServer and picoscope device
 
