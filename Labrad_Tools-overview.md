@@ -867,3 +867,193 @@ This simply creates Labrad compatible wrappers for the record and retrieve metho
 
 ## SequencerServer and the yesr_digital_board device
 
+The SequencerServer is the device server for controlling our TTL box and DAC channels.  In this example experiment, we require a TTL box to open/close our shutters, trigger our picoscope and other experimental hardware, and turn on/off our MOT and bias coils (I'm ignoring any DAC controlled current ramps for the sake of simplicity).  We begin by considering the yesr_digital_board device.  The purpose of this device class is to manage the okfpga which controls the 64 TTL output channels for our TTL box.  This class will contain a list of channel objects for each TTL output.  The channel objects are defined as follows:
+
+```python
+class DigitalChannel(object):
+    channel_type = 'digital'
+
+    def __init__(self, loc=None, name=None, mode='auto', manual_output=False,
+            invert=False):
+        self.loc = loc
+        self.name = str(name)
+        self.mode = str(mode)
+        self.manual_output = bool(manual_output)
+        self.invert = bool(invert)
+
+    def set_board(self, board):
+        self.board = board
+        row, column = self.loc
+        self.board_loc = str(row) + str(column).zfill(2)
+        self.key = self.name + '@' + self.board_loc
+   
+    @inlineCallbacks
+    def set_mode(self, mode):
+        if mode not in ('auto', 'manual'):
+            message = 'channel mode {} not valid'.format(mode)
+            raise Exception(message)
+        self.mode = mode
+        yield self.board.write_channel_modes()
+
+    @inlineCallbacks
+    def set_manual_output(self, state):
+        self.manual_output = bool(state)
+        yield self.board.write_channel_manual_outputs()
+    
+    def set_sequence(self, sequence):
+        self.sequence = sequence
+    
+    def channel_info(self):
+        device_info = {x: getattr(self, x) for x in dir(self) if x[0] != '_'}
+        device_info = json.loads(json.dumps(device_info, default=lambda x: None))
+        device_info = {k: v for k, v in device_info.items() if v is not None}
+        return device_info
+```
+When initiallized, each channel is given a human-readable name and a location corresponding to an output on the ttl box.  For example, we might choose to use the third channel in row A for opening our polarizing beam shutter.  We would set self.name = "Polarizing Shutter" and self.loc = A2, and the set_board method would set self.key = "Polarizing Shutter@A2".  This "name@location" convention will be used by both the conductor and sequencer servers to refer to specific digital output channels.  Each channel can be switched between two modes using the set_mode method.  In "auto" mode, the channel output will simply follow our pre-defined sequence set with the set_sequence method (We'll elaborate on this more when we discuss the conductor server and the sequencer gui client), while in "manual" mode, the user can manually turn the channel on/off using the sequencer gui client (which calls the set_manual_output method).   
+
+The yesr_digital_device class then contains methods for interfacing with these channel objects and for writing the channel values to the okfpga via the OKFPGAServer hardware interface server:
+
+```python
+T_TRIG = 10e-6
+
+T_END = 10e-3 
+T_WAIT_TRIGGER = 42.94967294 # (2**31 - 1) / clk
+
+TRIGGER_CHANNEL = 'Trigger@D15'
+
+
+class YeSrDigitalBoard(Device):
+    sequencer_type = 'digital'
+
+    okfpga_server_name = None
+    okfpga_device_id = None
+
+    channels = None
+        
+#    bitfile = 'digital_sequencer.bit'
+#    bitfile = 'digital_sequencer-v2.bit'
+    bitfile = 'digital_sequencer-v2b.bit'
+    mode_ints = {'idle': 0, 'load': 1, 'run': 2}
+    mode_wire = 0x00
+    sequence_pipe = 0x80
+    channel_mode_wires = [0x01, 0x03, 0x05, 0x07]
+    state_invert_wires = [0x02, 0x04, 0x06, 0x08]
+    clk = 50e6
+    mode = 'idle'
+    
+    sequence_bytes = None
+
+    @inlineCallbacks
+    def initialize(self):
+        self.mode = 'idle'
+        assert len(self.channels) == 64
+        for channel in self.channels:
+            channel.set_board(self)
+        
+        yield self.connect_labrad()
+        self.okfpga_server = yield self.cxn[self.okfpga_server_name]
+        yield self.okfpga_server.select_interface(self.okfpga_device_id)
+
+        yield self.okfpga_server.program_bitfile(self.bitfile)
+        yield self.write_channel_modes()
+        yield self.write_channel_manual_outputs()
+
+    @inlineCallbacks
+    def set_mode(self, mode):
+        mode_int = self.mode_ints[mode]
+        yield self.okfpga_server.set_wire_in(self.mode_wire, mode_int)
+        yield self.okfpga_server.update_wire_ins()
+        self.mode = mode
+
+#    @inlineCallbacks
+#    def program_sequence(self, sequence):
+#        sequence_bytes = self.make_sequence_bytes(sequence)
+#        yield self.set_mode('idle')
+#        yield self.set_mode('load')
+#        yield self.okfpga_server.write_to_pipe_in(self.sequence_pipe, json.dumps(sequence_bytes))
+#        yield self.set_mode('idle')
+    @inlineCallbacks
+    def program_sequence(self, sequence):
+        sequence_bytes = self.make_sequence_bytes(sequence)
+        yield self.set_mode('idle')
+        if sequence_bytes != self.sequence_bytes:
+            yield self.set_mode('load')
+            yield self.okfpga_server.write_to_pipe_in(self.sequence_pipe, json.dumps(sequence_bytes))
+            yield self.set_mode('idle')
+        self.sequence_bytes = sequence_bytes
+
+
+    @inlineCallbacks
+    def start_sequence(self):
+        yield self.set_mode('run')
+
+    def make_sequence_bytes(self, sequence):
+        # make sure trigger happens on first run
+        for c in self.channels:
+            s = {'dt': T_TRIG, 'out': sequence[c.key][0]['out']}
+            sequence[c.key].insert(0, s)
+
+        # trigger other boards
+        for s in sequence[TRIGGER_CHANNEL]:
+            if s['dt'] >= (2**31 - 2) / self.clk:
+                s['out'] = True
+            else:
+                s['out'] = False
+        sequence[TRIGGER_CHANNEL][0]['out'] = True
+
+        # allow for analog's ramp to zero, last item will not be written
+        sequence[TRIGGER_CHANNEL].append({'dt': T_END, 'out': True})
+
+        for c in self.channels:
+            total_ticks = 0
+            for s in sequence[c.key]:
+                dt = time_to_ticks(self.clk, s['dt'])
+                s.update({'dt': dt, 't': total_ticks})
+                total_ticks += dt
+
+        # each sequence point updates all outs for some number of clock ticks
+        # since some channels may have different 'dt's, every time any channel 
+        # changes state we need to write all channel outs.
+        t_ = sorted(list(set([s['t'] for c in self.channels 
+                                     for s in sequence[c.key]])))
+        dt_ = [t_[i+1] - t_[i] for i in range(len(t_)-1)] + [time_to_ticks(self.clk, T_END)]
+
+        programmable_sequence = [(dt, [get_output(sequence[c.key], t) 
+                for c in self.channels])
+                for dt, t in zip(dt_, t_)]
+        
+        sequence_bytes = []
+        for t, l in programmable_sequence:
+            # each point in sequence specifies all 64 logic outs with 64 bit number
+            # e.g. all off is 0...0, channel 1 on is 10...0
+            sequence_bytes += list([sum([2**j for j, b in enumerate(l[i:i+8]) if b]) 
+                    for i in range(0, 64, 8)])
+            # time to keep these outs is 32 bit number in units of clk ticks
+            sequence_bytes += list([int(eval(hex(t)) >> i & 0xff) 
+                    for i in range(0, 32, 8)])
+        sequence_bytes += [0]*24
+        return sequence_bytes
+    
+    @inlineCallbacks
+    def write_channel_modes(self):
+        cm_list = [c.mode for c in self.channels]
+        values = [sum([2**j for j, m in enumerate(cm_list[i:i+16]) 
+                if m == 'manual']) for i in range(0, 64, 16)]
+        for value, wire in zip(values, self.channel_mode_wires):
+            yield self.okfpga_server.set_wire_in(wire, value)
+        yield self.okfpga_server.update_wire_ins()
+        yield self.write_channel_manual_outputs()
+   
+    @inlineCallbacks
+    def write_channel_manual_outputs(self): 
+        cm_list = [c.mode for c in self.channels]
+        cs_list = [c.manual_output for c in self.channels]
+        ci_list = [c.invert for c in self.channels]
+        values = [sum([2**j for j, (m, s, i) in enumerate(zip(
+                cm_list[i:i+16], cs_list[i:i+16], ci_list[i:i+16]))
+                if (m=='manual' and s!=i) or (m=='auto' and i==True)]) 
+                for i in range(0, 64, 16)]
+        for value, wire in zip(values, self.state_invert_wires):
+            yield self.okfpga_server.set_wire_in(wire, value)
+        yield self.okfpga_server.update_wire_ins()
+```
