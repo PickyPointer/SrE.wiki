@@ -1,8 +1,12 @@
 Windows 7:
 1.  Set four environment variables
+
 LABRADNODE  yesr1 (for this example)
+
 LABRADHOST  yecookiemonster
+
 LABRADPASSWORD  usual with ! at end
+
 LABRAD_TLS  off
 
 2. Install pylabrad on yesr1:  pip install pylabrad
@@ -11,10 +15,36 @@ LABRAD_TLS  off
 
 4. Add to python path: C:\users\Desktop\labrad_tools
 
-5. For yesr1 pip install pyserial -
+5. For yesr1 we need the right version of pyserial for serial server: pip install pyserial -
 
-5. go to labrad_tools/batch -> start_servers.bat
+6. Configure Labrad node through pylabrad connection in ipython:
 
-6.
+```python
+#Establish labrad connection
+import labrad
+cxn = labrad.connect()
+
+#Go to yesr1 Node
+r = cxn.registry
+r.cd('Nodes')
+r.cd('yesr1")
+
+#Add labrad_tools to 'directories' so it can see the server code
+r.set('directories', ['C:\Users\srgang\Desktop\labrad_tools'])
+cxn.node_yesr1.refresh_servers()
+
+#List available servers (to double-check that it worked)
+cxn.node_yesr1.available_servers()
+
+#Add any servers that we want to run automatically:  In this case the SerialServer hardware interface server
+cxn.node_yesr1.autostart_add('serial')
+
+#Call the autostart function if you want to run the server right now
+cxn.node_yesr1.autostart()
+```
+
+7. go to labrad_tools/batch -> start_servers.bat.  This will start the labrad node on yesr1 and will also open the serial server since it is listed under 'autostart'.
+
+
 
 Ubuntu 16.04:
