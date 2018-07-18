@@ -11,6 +11,8 @@ LABRAD_TLS  off
 
 4. Add to python path: C:\users\Desktop\labrad_tools
 
+5. For yesr1 pip install pyserial -
+
 5. go to labrad_tools/batch -> start_servers.bat
 
 6.
