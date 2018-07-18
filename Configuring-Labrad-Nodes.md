@@ -15,7 +15,7 @@ LABRAD_TLS = off
 
 4. Add to python path: C:\users\Desktop\labrad_tools
 
-5. For yesr1 we need the right version of pyserial for serial server: pip install pyserial -
+5. For yesr1 we need the right version of pyserial (ver 2.7) for serial server: pip install pyserial==2.7
 
 6. go to labrad_tools/batch -> start_servers.bat.  This will start the labrad node on yesr1.
 
