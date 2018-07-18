@@ -1,13 +1,13 @@
 Windows 7:
-1.  [Set environment variables](https://www.computerhope.com/issues/ch000549.htm).  Note: You may have to restart the computer for these changes to take effect.
+1.  [Set environment variables for Labrad](https://www.computerhope.com/issues/ch000549.htm).  Note: You may have to restart the computer for these changes to take effect.
 
-LABRADNODE  yesr1 (for this example)
+LABRADNODE = yesr1 (for this example)
 
-LABRADHOST  yecookiemonster
+LABRADHOST = yecookiemonster
 
-LABRADPASSWORD  usual with ! at end
+LABRADPASSWORD = usual with ! at end
 
-LABRAD_TLS  off
+LABRAD_TLS = off
 
 2. Install pylabrad on yesr1:  pip install pylabrad
 
