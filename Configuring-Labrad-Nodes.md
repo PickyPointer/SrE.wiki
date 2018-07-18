@@ -1,5 +1,5 @@
 # Windows 7:
-1.  [Set environment variables for Labrad](https://www.computerhope.com/issues/ch000549.htm).  Note: You may have to restart the computer for these changes to take effect.
+1.  [Set environment variables](https://www.computerhope.com/issues/ch000549.htm) for Labrad.  Note: You may have to restart the computer for these changes to take effect.
 
 LABRADNODE = yesr1 (for this example)
 
