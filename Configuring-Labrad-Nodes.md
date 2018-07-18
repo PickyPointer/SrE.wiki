@@ -1,4 +1,4 @@
-Windows 7:
+#Windows 7:
 1.  [Set environment variables for Labrad](https://www.computerhope.com/issues/ch000549.htm).  Note: You may have to restart the computer for these changes to take effect.
 
 LABRADNODE = yesr1 (for this example)
@@ -47,4 +47,4 @@ cxn.node_yesr1.autostart()
 Now the serial server will start automatically in the future when we execute the batch file in step 6.
 
 
-Ubuntu 16.04:
+#Ubuntu 16.04:
