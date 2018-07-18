@@ -17,7 +17,9 @@ LABRAD_TLS  off
 
 5. For yesr1 we need the right version of pyserial for serial server: pip install pyserial -
 
-6. Configure Labrad node through pylabrad connection in ipython:
+6. go to labrad_tools/batch -> start_servers.bat.  This will start the labrad node on yesr1.
+
+7. Configure Labrad node through pylabrad connection in ipython:
 
 ```python
 #Establish labrad connection
@@ -42,9 +44,7 @@ cxn.node_yesr1.autostart_add('serial')
 #Call the autostart function if you want to run the server right now
 cxn.node_yesr1.autostart()
 ```
-
-7. go to labrad_tools/batch -> start_servers.bat.  This will start the labrad node on yesr1 and will also open the serial server since it is listed under 'autostart'.
-
+Now the serial server will start automatically in the future when we execute the batch file in step 6.
 
 
 Ubuntu 16.04:
