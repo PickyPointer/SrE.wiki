@@ -3,7 +3,7 @@
 
 LABRADNODE = yesr1 (for this example)
 
-LABRADHOST = yecookiemonster
+LABRADHOST = yecookiemonster.colorado.edu
 
 LABRADPASSWORD = usual with ! at end
 
