@@ -1058,4 +1058,23 @@ class YeSrDigitalBoard(Device):
         yield self.okfpga_server.update_wire_ins()
 ```
 
-When the device is first loaded, the initialize method is called.  This begins by iterating through all of the channels specified in self.channels and initializing the channels using the DigitalChannel.set_board method which defines the channel name and location.  Next, a connection is made to the okfpga hardware interface server and the bitfile is loaded on the fpga controlling the TTL box.  This bitfile is written in VHDL and its source code can be found in [Ross's VHDL repository](https://github.com/yesrgang/VHDL).  This tutorial won't explain the VHDL program in detail, but lets quickly go over a few key features that are important for understanding the associated _labrad_tools_ code.
+When the device is first loaded, the initialize method is called.  This begins by iterating through all of the channels specified in self.channels and initializing the channels using the DigitalChannel.set_board method which defines the channel name and location.  Next, a connection is made to the okfpga hardware interface server and the bitfile is loaded on the fpga controlling the TTL box.  Finally the channel modes ("auto" or "manual") and their corresponding manual output values (for channels in "manual" mode) are written to the fpga
+
+The bitfile is written in VHDL and its source code can be found in [Ross's VHDL repository](https://github.com/yesrgang/VHDL).  This tutorial won't explain the VHDL program in detail, but lets quickly go over a few key features that are important for understanding the associated _labrad_tools_ code.  First of all, we can set values for a few important gates by using the OKFPGAserver.set_wire_in to set values for their corresponding wire registers.  These registers and their functionality are as follows.
+
+1.  self.mode_wire: This register specifies the operating mode of the fpga code.  If set to 0, the fpga is in 'idle' mode.  We set this register to 1 or 'load' mode when we want to upload a new sequence to the device.  When we want to execute the experimental sequence this register is set to 2 or 'run' mode
+2.  self.channel_mode_wires:  Each of these four registers is assigned a 16-bit string which defines the operating mode ('auto' or 'manual') for 16 TTL output channels.
+3.  self.state_invert_wires:  Each of these four registers is assigned a 16-bit string which specifies whether or not the logic is inverted for 16 TTL output channels.
+
+The VHDL program also allows the user to program a sequence for each channel (when in 'auto' mode) using a pipe.  The sequence specifies what values the TTL outputs should have at specific times during one run of the experimental sequence.
+
+Let's briefly go over the functionality of the other class methods:
+
+1. set_mode:  This sets the mode wire to the desired mode ('idle', 'load', or 'run')
+2. program_sequence:  This loads the experimental sequence to the fpga using a pipe.  The FPGA is set in 'load' mode during this process.
+3. start_sequence:  This sets the mode to 'run'.  The FPGA then executes the experimental sequence
+4. make_sequence_bytes:  This converts the sequence into a byte string that can be uploaded to the FPGA
+5. write_channel_modes:  Sets the channels to either 'auto' or 'manual' mode
+6. write_channel_manual_outputs:  Specifies the output of all channels 
+
+  
