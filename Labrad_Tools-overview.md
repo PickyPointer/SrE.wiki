@@ -358,7 +358,7 @@ class DeviceServer(LabradServer):
             print e
             print 'unable to initialize device {}'.format(device_name)
 ```
-As is the case for all classes inheriting the LabradServer class, the initServer method is called when the server is started.  initServer calls the _get_configured_devices_ method which looks at the python files in the ./devices subfolder and reads off the name of each device (the device class name is assigned to the `__device__` variable at the bottom of each device file).
+As is the case for all classes inheriting the LabradServer class, the initServer method is called when the server is started.  initServer calls the _get_configured_devices_ method which looks at the python files in the ./devices subfolder and reads off the name of each device, which is simply given by the file name associated with the device class.
 
 For all devices where device.autoload = True, the device classes are imported, an instance of the class is created and then initialized, and the device objects are loaded into the self.devices dictionary with entries of the form {device_name: deviceObject}.  We will discuss the Device objects in more detail momentarily. 
 
@@ -581,7 +581,7 @@ class AD9854(Device):
 
 At the beginning of the class definition, a series of device parameters are set.  Note that the instance-specific parameters self.serial_server and self.serial_address are left generic.  Those will be set in the clockLaser class.  The remaining parameters are common to all AD9854 DDS boards.  The first two methods make_ftw and make_atw convert the desired frequency and amplitude values into bit strings.  The remaining methods are for setting/getting parameters of the AD9854.  They are intended to be called through the rfServer.  We'll look into this more momentarily.  They call a helper function named get_instruction_set which embeds the bit strings within serial commands that are sent to the serialServer.
 
-Next we create a child class that contains specific values for self.serial_server and self.serial_address and self.subaddress.  It also specifies a name for the device which is stored in the `__device__` variable.  
+Next we create a child class that contains specific values for self.serial_server and self.serial_address and self.subaddress.  It also specifies a name for the device class which is stored in the `__device__` variable.  The device name is simply given by the name of the python file containing the definition of the child class.
 
 ```python
 from devices.ad9854.ad9854 import AD9854
