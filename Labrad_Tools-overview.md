@@ -1057,3 +1057,5 @@ class YeSrDigitalBoard(Device):
             yield self.okfpga_server.set_wire_in(wire, value)
         yield self.okfpga_server.update_wire_ins()
 ```
+
+When the device is first loaded, the initialize method is called.  This begins by iterating through all of the channels specified in self.channels and initializing the channels using the DigitalChannel.set_board method which defines the channel name and location.  Next, a connection is made to the okfpga hardware interface server and the bitfile is loaded on the fpga controlling the TTL box.  This bitfile is written in VHDL and its source code can be found in [Ross's VHDL repository](https://github.com/yesrgang/VHDL).  This tutorial won't explain the VHDL program in detail, but lets quickly go over a few key features that are important for understanding the associated _labrad_tools_ code.
