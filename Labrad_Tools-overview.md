@@ -1075,6 +1075,39 @@ Let's briefly go over the functionality of the other class methods:
 3. start_sequence:  This sets the mode to 'run'.  The FPGA then executes the experimental sequence
 4. make_sequence_bytes:  This converts the sequence into a byte string that can be uploaded to the FPGA
 5. write_channel_modes:  Sets the channels to either 'auto' or 'manual' mode
-6. write_channel_manual_outputs:  Specifies the output of all channels 
+6. write_channel_manual_outputs:  Sets the output of all channels in 'manual' mode
 
+We then define a child class for our specific TTL unit, defined in the file abcd.py, which provides device-specific information like the device_id and a list of channel objects. 
+
+```python
+class BoardABCD(YeSrDigitalBoard):
+    okfpga_server_name = 'yeelmo_okfpga'
+    okfpga_device_id = 'Ross_ttl'
+
+    autostart = True
+
+    channels = [
+        DigitalChannel(loc=['A', 0], name='3D MOT AOM', mode='auto', manual_output=False, invert=True),
+        DigitalChannel(loc=['A', 1], name='3D MOT Shutter', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 2], name='HR Abs. AOM', mode='auto', manual_output=False, invert=True),
+        DigitalChannel(loc=['A', 3], name='HR Abs. Shutter', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 4], name='LR Abs. AOM', mode='auto', manual_output=False, invert=True),
+        DigitalChannel(loc=['A', 5], name='LR H Abs. Shutter', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 6], name='LR V Abs. Shutter', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 7], name='2D MOT Shutter', mode='auto', manual_output=False, invert=True),
+        DigitalChannel(loc=['A', 8], name='Zeeman Shutter', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 9], name='AH Enable', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 10], name='AH Bottom Enable', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 11], name='V Camera Trig.', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 12], name='H Camera Trig.', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 13], name='LR V Camera Trig.', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 14], name='TTLA14', mode='auto', manual_output=False, invert=False),
+        DigitalChannel(loc=['A', 15], name='Gage Trig.', mode='auto', manual_output=False, invert=True),
+        ]
+    __device__ = BoardABCD
+```
+
+Here we've only included channel definitions for the first row for the sake of brevity.  The actual instance of this class contains channel objects for 64.
+
+Finally, we discuss the SequencerServer class.  
   
