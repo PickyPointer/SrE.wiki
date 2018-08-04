@@ -50,6 +50,7 @@ Now the serial server will start automatically in the future when we execute the
 # Ubuntu 16.04:
 
 1. Go to systemd folder in labrad_tools and copy to system file directory:
+
 cp -r labrad-node.service* /etc/systemd/system/
 
 2. Edit the /etc/systemd/system/labrad-node.service.d/labrad-node.conf file to define environment variables
