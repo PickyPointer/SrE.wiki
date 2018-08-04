@@ -48,3 +48,36 @@ Now the serial server will start automatically in the future when we execute the
 
 
 # Ubuntu 16.04:
+
+1. Go to systemd folder in labrad_tools and copy to system file directory:
+cp -r labrad-node.service* /etc/systemd/system/
+
+2. Edit the /etc/systemd/system/labrad-node.service.d/labrad-node.conf file to define environment variables
+LABRADNODE = yeelmo (for this example)
+
+LABRADHOST = yecookiemonster.colorado.edu
+
+LABRADPASSWORD = usual with ! at end
+
+LABRAD_TLS = off
+
+3. If necessary edit /etc/systemd/system/labrad-node.service with the correct user, group name, and path to labrad-tools folder.
+
+4. Start the labrad node:
+sudo systemctl start labrad-node
+
+5. Enable automatic starting of labrad node:
+sudo systemctl enable labrad-node
+
+6. Copy the labrad-node-journal script into labrad_tools/systemd/ folder (I will add this to the Sr1 Git Repo)
+
+7. Launch the labrad-node-journal to print info from the labrad node.
+
+8.  add the following to ~/.bashrc 
+export LABRADNODE = yeelmo
+export LABRADHOST = yecookiemonster.colorado.edu
+export LABRADPASSWORD = usual with ! at end
+export LABRAD_TLS = off
+export PYTHONPATH=$PYTHONPATH:/path/to/labrad-tools/
+
+9.  Configure Node through pylabrad (see step 7 in windows example)
