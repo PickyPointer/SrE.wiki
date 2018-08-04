@@ -53,6 +53,7 @@ Now the serial server will start automatically in the future when we execute the
 cp -r labrad-node.service* /etc/systemd/system/
 
 2. Edit the /etc/systemd/system/labrad-node.service.d/labrad-node.conf file to define environment variables
+
 LABRADNODE = yeelmo (for this example)
 
 LABRADHOST = yecookiemonster.colorado.edu
@@ -74,10 +75,15 @@ sudo systemctl enable labrad-node
 7. Launch the labrad-node-journal to print info from the labrad node.
 
 8.  add the following to ~/.bashrc 
+
 export LABRADNODE = yeelmo
+
 export LABRADHOST = yecookiemonster.colorado.edu
+
 export LABRADPASSWORD = usual with ! at end
+
 export LABRAD_TLS = off
+
 export PYTHONPATH=$PYTHONPATH:/path/to/labrad-tools/
 
 9.  Configure Node through pylabrad (see step 7 in windows example)
