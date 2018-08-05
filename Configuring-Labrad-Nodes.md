@@ -91,8 +91,8 @@ export PYTHONPATH=$PYTHONPATH:/path/to/labrad-tools/
 
 10.  The commands at bootup will be executed as root, so the root account needs access to the environment variables we've defined.  Add the following to /etc/sudoers:
 
-Defaults        env_reset
+Defaults  env_reset
 
-Defaults        env_keep += "PYTHONPATH LABRADHOST LABRADNODE LABRADPASSWORD LABRAD_TLS$
+Defaults  env_keep += "PYTHONPATH LABRADHOST LABRADNODE LABRADPASSWORD LABRAD_TLS$
 
 You must use the visudo command to edit your sudoers file.
