@@ -93,6 +93,6 @@ export PYTHONPATH=$PYTHONPATH:/path/to/labrad-tools/
 
 Defaults  env_reset
 
-Defaults  env_keep += "PYTHONPATH LABRADHOST LABRADNODE LABRADPASSWORD LABRAD_TLS$
+Defaults  env_keep += "PYTHONPATH LABRADHOST LABRADNODE LABRADPASSWORD LABRAD_TLS"
 
 You must use the visudo command to edit your sudoers file.
