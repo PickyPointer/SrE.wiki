@@ -47,7 +47,7 @@ cxn.node_yesr1.autostart()
 Now the serial server will start automatically in the future when we execute the batch file in step 6.
 
 
-# Ubuntu 16.04:
+# Ubuntu 18.04:
 
 1. Go to systemd folder in labrad_tools and copy to system file directory:
 
@@ -88,3 +88,11 @@ export LABRAD_TLS = off
 export PYTHONPATH=$PYTHONPATH:/path/to/labrad-tools/
 
 9.  Configure Node through pylabrad (see step 7 in windows example)
+
+10.  The commands at bootup will be executed as root, so the root account needs access to the environment variables we've defined.  Add the following to /etc/sudoers:
+
+Defaults        env_reset
+
+Defaults        env_keep += "PYTHONPATH LABRADHOST LABRADNODE LABRADPASSWORD LABRAD_TLS$
+
+You must use the visudo command to edit your sudoers file.
