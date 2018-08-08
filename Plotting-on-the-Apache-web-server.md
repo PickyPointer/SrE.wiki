@@ -17,5 +17,8 @@ This is relatively straightforward
 ```
 Now the server is running.  Any computer on the network can now see the plotter page by going to yecookiemonster.colorado.edu/new_plotter with a web browser.
 
-# The plotter server and plotter scripts
+# The plotter server
 
+```python
+
+```
