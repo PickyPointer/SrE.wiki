@@ -168,3 +168,32 @@ Environment="LABRADNODE=yeelmo"
 Environment="LABRAD_TLS=off"
 Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
 ```
+
+5.  Add the following to /home/srgang/.bash_profile
+```bash
+export LABRADHOST=host_name_goes_here
+export LABRADNODE=node_name_goes_here
+export LABRADPASSWORD=password_goes_here
+export LABRAD_TLS=off
+export PYTHONPATH="home/srgang/SrE/labrad_tools"
+```
+
+And to /home/srgang/.bashrc:
+```bash
+source /home/srgang/.bash_profile
+
+Source .bashrc or open a new terminal.
+
+6.  Enable and start the labrad services.  This will cause labrad to start now and automatically every time the computer is rebooted:
+
+```bash
+>> sudo systemctl enable labrad-manager
+>> sudo systemctl enable labrad-web
+>> sudo systemctl enable labrad-node
+>> sudo systemctl start labrad-manager
+>> sudo systemctl start labrad-web
+>> sudo systemctl start labrad-node
+```
+Labrad should now be running.
+
+# Setup for using labrad_tools
