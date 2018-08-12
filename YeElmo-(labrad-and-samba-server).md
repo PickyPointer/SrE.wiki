@@ -84,4 +84,15 @@ iface enp0s31f6 inet static
 
 Our labrad_tools git repo now lives at /home/srgang/SrE/labrad_tools
 
-2.  
+2.  We want this computer to run the labrad-manager server, so we need to install scalabrad.  I decided to use the same version used on yesr10 (sr2 labrad manager).  I have stored a copy on the Z drive at SrE/software.
+
+```bash
+>> mkdir /home/srgang/scalabrad
+>> cp yedata/SrE/software/scalabrad-web-server-2.0.5.tar.gz /home/srgang/scalabrad
+>> cp yedata/SrE/software/scalabrad-0.8.3.tar.gz /home/srgang/scalabrad
+>> cd ~/scalabrad
+>> tar -zxvf scalabrad-0.8.3.tar.gz
+>> tar -zxvf scalabrad-web-server-2.0.5.tar.gz
+```
+
+3.  Copy over the labrad configuration files from 
