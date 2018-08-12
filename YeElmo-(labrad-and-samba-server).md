@@ -110,7 +110,7 @@ Type=simple
 User=srgang
 Group=srgang
 WorkingDirectory=/home/srgang/scalabrad/scalabrad-0.8.3/
-ExecStart=/home/srgang/scalabrad/scalabrad-0.8.3/bin/labrad --tls-required=false --password=698gang!
+ExecStart=/home/srgang/scalabrad/scalabrad-0.8.3/bin/labrad --tls-required=false --password=<usual with !>
 StandardOutput=syslog
 StandardError=syslog
 
@@ -160,7 +160,7 @@ WantedBy=multi-user.target
 
 ```bash
 Environment="LABRADHOST=192.168.1.8"
-Environment="LABRADPASSWORD=698gang!"
+Environment="LABRADPASSWORD=<usual with !>"
 Environment="LABRADNODE=yeelmo"
 Environment="LABRAD_TLS=off"
 Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
