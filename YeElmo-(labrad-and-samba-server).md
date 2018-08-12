@@ -331,6 +331,8 @@ net use J: \\192.168.1.8\J /user:srgang <usual password with !>
 
 I also had to follow the instructions on [this page](https://tech.nicolonsky.ch/windows-10-1709-cannot-access-smb2-share-guest-access/) to get SMB to work in windows 10
 
+**NOTE:** To set up a similar share on your own computer, you must replace "192.168.1.8" with "yeelmo" assuming that you are connecting through the JILA network rather than the Sesame Street network.  
+
 7.  Set up automatic daily backup of J drive to Z drive on YeElmo.  Add the following line to crontab:
 
 ```bash
