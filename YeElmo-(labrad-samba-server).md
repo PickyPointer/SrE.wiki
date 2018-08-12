@@ -64,3 +64,5 @@ Finally mount the Z drive:
 ```bash
 >> sudo mount -a
 ```
+
+# Installing and configuring the labrad manager and labrad node
