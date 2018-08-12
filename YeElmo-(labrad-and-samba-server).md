@@ -241,8 +241,33 @@ For okfpga server.  Again, I use an old version of the opal kelly library.
 >> ./install.sh #Install frontpanel software
 >> cp API/Python/ /usr/local/lib.python2.7/dist-packages/ok #Install python library "ok"
 ```
-2.  Configure labrad node "yeelmo".  This will cause certain servers to run in the background when the computer boots up:
+2.  Configure labrad node "yeelmo".  This will cause certain servers to run in the background when the computer boots up.  Open an ipython2 terminal and enter the following:
 
+```python
+#Establish labrad connection
+import labrad
+cxn = labrad.connect()
+
+#Go to yesr1 Node
+r = cxn.registry
+r.cd('Nodes')
+r.cd('yeelmo")
+
+#Add labrad_tools to 'directories' so it can see the server code
+r.set('directories', ['/home/srgang/SrE/labrad_tools/'])
+cxn.node_yeelmo.refresh_servers()
+
+#List available servers (to double-check that it worked)
+cxn.node_yeelmo.available_servers()
+
+#Add any servers that we want to run automatically:  
+cxn.node_yeelmo.autostart_add('serial')
+cxn.node_yeelmo.autostart_add('serial')
+
+#Call the autostart function if you want to run the server right now
+cxn.node_yesr1.autostart()
+```
+Now the serial server will start automatically in the future when we execute the batch file in step 6.
 
 
 
