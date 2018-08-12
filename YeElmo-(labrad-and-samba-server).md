@@ -248,10 +248,10 @@ For okfpga server.  Again, I use an old version of the opal kelly library.
 import labrad
 cxn = labrad.connect()
 
-#Go to yesr1 Node
+#Go to yeelmo Node
 r = cxn.registry
 r.cd('Nodes')
-r.cd('yeelmo")
+r.cd('yeelmo')
 
 #Add labrad_tools to 'directories' so it can see the server code
 r.set('directories', ['/home/srgang/SrE/labrad_tools/'])
@@ -262,12 +262,16 @@ cxn.node_yeelmo.available_servers()
 
 #Add any servers that we want to run automatically:  
 cxn.node_yeelmo.autostart_add('serial')
-cxn.node_yeelmo.autostart_add('serial')
+cxn.node_yeelmo.autostart_add('rf')
+cxn.node_yeelmo.autostart_add('okfpga')
+cxn.node_yeelmo.autostart_add('sequencer')
+cxn.node_yeelmo.autostart_add('picoscope')
+cxn.node_yeelmo.autostart_add('pmt')
 
 #Call the autostart function if you want to run the server right now
-cxn.node_yesr1.autostart()
+cxn.node_yeelmo.autostart()
 ```
-Now the serial server will start automatically in the future when we execute the batch file in step 6.
+
 
 
 
