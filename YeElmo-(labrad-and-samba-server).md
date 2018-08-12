@@ -65,4 +65,23 @@ Finally mount the Z drive:
 >> sudo mount -a
 ```
 
+7.  Configure the second ethernet port to have a static IP address 192.168.1.8 on the Sesame Street network.  Add the following lines to /etc/network/interfaces:
+
+```bash
+allow-hotplug enp0s31f6
+iface enp0s31f6 inet static
+        address 192.168.1.8
+        netmask 255.255.255.0
+```
+
 # Installing and configuring the labrad manager and labrad node
+
+1. First, get the SrE git from github.  From the home directory
+
+```bash
+>> git clone https://github.com/PickyPointer/SrE
+```
+
+Our labrad_tools git repo now lives at /home/srgang/SrE/labrad_tools
+
+2.  
