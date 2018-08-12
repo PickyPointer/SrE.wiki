@@ -336,6 +336,6 @@ I also had to follow the instructions on [this page](https://tech.nicolonsky.ch/
 7.  Set up automatic daily backup of J drive to Z drive on YeElmo.  Add the following line to crontab:
 
 ```bash
-0 4 * * * rsync -ru --exclude=lost+found /home/srgang/J/ /home/srgang/yedata/Sr$
+0 4 * * * rsync -ru --exclude=lost+found /home/srgang/J/ /home/srgang/yedata/SrE/backupJ/
 ```
 This will write any changes in J to Z every day at 4 AM.
