@@ -181,6 +181,7 @@ export PYTHONPATH="home/srgang/SrE/labrad_tools"
 And to /home/srgang/.bashrc:
 ```bash
 source /home/srgang/.bash_profile
+```
 
 Source .bashrc or open a new terminal.
 
