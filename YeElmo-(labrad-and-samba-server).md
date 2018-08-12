@@ -28,15 +28,12 @@
 >> reboot
 ```
 
-5.  Now we can install some software.  Install python-dev, pip, git, pylabrad, and ipython:
+5.  Now we can install some software.  Install python-dev, pip, and git:
 
 ```bash
 >> sudo apt-get install python-dev
 >> sudo apt-get install python-pip
 >> sudo apt-get install git
->> sudo pip install pylabrad
->> sudo pip install ipython
->> sudo pip2 install service_identity 
 ```
 
 6.  Mount the Z drive at /home/srgang/yedata.  First install:
@@ -197,4 +194,44 @@ Source .bashrc or open a new terminal.
 ```
 Labrad should now be running.
 
-# Setup for using labrad_tools
+# Setup for labrad_tools
+
+1.  Install dependencies.  General:
+
+```bash
+>> sudo pip install pylabrad
+>> sudo pip install ipython
+>> sudo pip2 install service_identity 
+>> sudo apt-get install matplotlib   #I had issues installing this through pip
+```
+
+For serial_server.  Note that the computer must be rebooted before srgang will have access to the dialout group (required for using serial_server):
+
+```bash
+>> sudo apt-get remove --purge brltty
+>> sudo usermod -aG dialout srgang
+>> sudo pip install pyserial==2.7
+```
+
+For picoscope server.  Note that the computer must be rebooted before srgang will have access to the pico group.
+
+```bash
+>> sudo bash -c 'echo "deb https://labs.picotech.com/debian/ picoscope main" >/etc/apt/sources.list.d/picoscope.list'
+>> wget -O - https://labs.picotech.com/debian/dists/picoscope/Release.gpg.key | sudo apt-key add -
+>> sudo apt-get update
+>> sudo apt-get install picoscope
+>> sudo apt-get install libps3000a
+>> sudo pip2 install picoscope
+```
+
+For okfpga server.  Again, I use an old version of the opal kelly library.
+
+```bash
+>> cp /home/srgang/yedata/SrE/software/FrontPanel-Ubuntu16.04LTS-x64-4.5.6.tgz /home/srgang/Downloads
+>> cd /home/srgang/Downloads
+>> tar -zxvf FrontPanel-Ubuntu16.04LTS-x64-4.5.6.tgz 
+>> cd FrontPanel-Ubuntu16.04LTS-x64-4.5.6/
+>> ./install.sh #Install frontpanel software
+>> cp API/Python/ /usr/local/lib.python2.7/dist-packages/ok #Install python library "ok"
+```
+
