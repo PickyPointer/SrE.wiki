@@ -54,17 +54,33 @@ Now the serial server will start automatically in the future when we execute the
 cp -r labrad-node.service* /etc/systemd/system/
 
 2. Edit the /etc/systemd/system/labrad-node.service.d/labrad-node.conf file to define environment variables
-
+```bash
 Environment="LABRADNODE = yecookiemonster" (for this example)
-
 Environment="LABRADHOST=192.168.1.8"
-
 Environment="LABRADPASSWORD = usual with ! at end"
-
 Environment="LABRAD_TLS=off"
-
 Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
+```
 
+Also edit /etc/systemd/system/ by entering the correct path to the labrad_tools folder installed locally on this machine.
+
+```bash
+[Unit]
+Description=labrad node
+After=network-online.target
+
+[Service]
+Type=simple
+User=srgang
+Group=srgang
+WorkingDirectory= </path/to/labrad_tools>
+ExecStart=/usr/bin/python -m labrad.node
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
+```
 
 3. If necessary edit /etc/systemd/system/labrad-node.service with the correct user, group name, and path to labrad-tools folder.
 
@@ -83,6 +99,7 @@ sudo systemctl enable labrad-node
 export LABRADNODE = yecookiemonster
 
 export LABRADHOST = 192.168.1.8
+
 export LABRADPASSWORD = usual with ! at end
 
 export LABRAD_TLS = off
