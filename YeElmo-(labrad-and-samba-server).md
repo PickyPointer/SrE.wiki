@@ -296,6 +296,7 @@ New SMB password:<usual with !>
 ```bash
 >>  sudo apt-get install gparted
 >>  sudo gparted #use the gui to format the 1.8 Tb drive
+```
 
 3. Configure /etc/fstab to mount at J.  Add the line:
 ```bash
