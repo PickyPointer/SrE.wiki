@@ -272,6 +272,56 @@ cxn.node_yeelmo.autostart_add('pmt')
 cxn.node_yeelmo.autostart()
 ```
 
+# Setting up a samba server for the J drive
 
+1. Install and configure samba:
 
+```bash
+#Install samba on yeelmo
+>> sudo apt-get install samba
 
+#Create username 
+>> sudo smbpasswd -a srgang
+#enter new password
+New SMB password:<usual with !>
+```
+
+2. Create folder for J drive mount point (for convenience):
+```bash
+>> mkdir /home/srgang/J
+```
+
+4. Format the J drive (there was some windows stuff on here for some reason)
+
+```bash
+>>  sudo apt-get install gparted
+>>  sudo gparted #use the gui to format the 1.8 Tb drive
+
+3. Configure /etc/fstab to mount at J.  Add the line:
+```bash
+/dev/sda1    /home/srgang/J    ext4    defaults 0 0
+```
+
+4. Configure /etc/samba/smb.conf.  Add the following to the end of the file
+```bash
+[J]
+path = /home/srgang/J
+valid users = srgang
+read only = no
+browsable = yes
+writable = yes
+```
+
+5. Restart the samba server:
+```bash
+>> sudo /etc/init.d/samba restart
+```
+
+6. Now we should be serving the J drive over the network.  Lets configure some connections. 
+
+On YeCookieMonster, add the following to /etc/fstab
+```bash
+//192.168.1.8/J /home/yelab/J cifs credentials=/home/yelab/.smbcredentials,file_mode=0777,dir_mode=0777 0 0
+```
+
+On YeOscarTheGrouch
