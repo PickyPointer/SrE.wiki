@@ -23,6 +23,7 @@
 ```bash
 >> su
 >> sudo apt-get install sudo
+>> visudo   #If commented, uncomment the line %sudo   ALL=(ALL:ALL) ALL
 >> usermod -aG sudo srgang
 >> reboot
 ```
