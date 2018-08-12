@@ -51,3 +51,16 @@ And add the following line to /etc/fstab
 ```bash
 //yedata.colorado.edu/Sr /home/srgang/yedata cifs credentials=/home/srgang/.yesrdata_credentials,uid=1000,gid=10 0 0
 ```
+
+And create the credentials file /home/srgang/.yesrdata_credentials:
+
+```bash
+username=srgang
+password=<usual with ! at end>
+```
+
+Finally mount the Z drive:
+
+```bash
+>> sudo mount -a
+```
