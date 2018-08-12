@@ -18,12 +18,36 @@
 >> reboot
 ```
 
-4.  Initially, Debian needs a bit of configuring before we can make any progress.  The first thing we did was install sudo and add ourself to the sudo group.  We found that this didn't take effect until we rebooted the computer:
+4.  Initially, Debian needs a bit of configuring before we can make any progress.  The first thing we did was install sudo, configure the sudoers file using visudo, and add ourself to the sudo group.  We found that this didn't take effect until we rebooted the computer:
 
 ```bash
 >> su
->> sudo apt-get install sudo
->> visudo   #If commented, uncomment the line %sudo   ALL=(ALL:ALL) ALL
+>> apt-get install sudo
+>> visudo   #If commented, uncomment the line:  %sudo   ALL=(ALL:ALL) ALL
 >> usermod -aG sudo srgang
 >> reboot
+```
+
+5.  Now we can install some software.  Install python-dev, pip, git, pylabrad, and ipython:
+
+```bash
+>> sudo apt-get install python-dev
+>> sudo apt-get install python-pip
+>> sudo apt-get install git
+>> sudo pip install pylabrad
+>> sudo pip install ipython
+>> sudo pip2 install service_identity 
+```
+
+6.  Mount the Z drive at /home/srgang/yedata.  First install:
+
+```bash
+>> sudo apt-get install cifs-utils
+>> mkdir /home/srgang/yedata
+```
+
+And add the following line to /etc/fstab
+
+```bash
+//yedata.colorado.edu/Sr /home/srgang/yedata cifs credentials=/home/srgang/.yesrdata_credentials,uid=1000,gid=10 0 0
 ```
