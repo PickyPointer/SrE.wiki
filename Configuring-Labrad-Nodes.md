@@ -62,7 +62,7 @@ Environment="LABRAD_TLS=off"
 Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
 ```
 
-Also edit /etc/systemd/system/ by entering the correct path to the labrad_tools folder installed locally on this machine.
+3. If necessary edit /etc/systemd/system/labrad-node.service with the correct user, group name, and path to labrad-tools folder.
 
 ```bash
 [Unit]
@@ -71,8 +71,8 @@ After=network-online.target
 
 [Service]
 Type=simple
-User=srgang
-Group=srgang
+User=<username>
+Group=<groupname>
 WorkingDirectory= </path/to/labrad_tools>
 ExecStart=/usr/bin/python -m labrad.node
 StandardOutput=syslog
@@ -81,8 +81,6 @@ StandardError=syslog
 [Install]
 WantedBy=multi-user.target
 ```
-
-3. If necessary edit /etc/systemd/system/labrad-node.service with the correct user, group name, and path to labrad-tools folder.
 
 4. Start the labrad node:
 sudo systemctl start labrad-node
