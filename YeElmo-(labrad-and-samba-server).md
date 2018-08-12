@@ -95,4 +95,76 @@ Our labrad_tools git repo now lives at /home/srgang/SrE/labrad_tools
 >> tar -zxvf scalabrad-web-server-2.0.5.tar.gz
 ```
 
-3.  Copy over the labrad configuration files from 
+3.  Copy over the labrad systemd files to /etc/systemd/system/:
+
+```bash
+>> sudo cp -r labrad-node.service.d /etc/systemd/system
+```
+
+4.  Configure the service files.  /etc/systemd/system/labrad-manager.service:
+
+```bash
+[Unit]
+Description=labrad manager
+After=syslog.target
+
+[Service]
+Type=simple
+User=srgang
+Group=srgang
+WorkingDirectory=/home/srgang/scalabrad/scalabrad-0.8.3/
+ExecStart=/home/srgang/scalabrad/scalabrad-0.8.3/bin/labrad --tls-required=false --password=698gang!
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
+```
+
+/etc/systemd/system/labrad-web.service:
+```bash
+[Unit]
+Description=labrad manager
+After=syslog.target
+
+[Service]
+Type=simple
+User=srgang
+Group=srgang
+WorkingDirectory=/home/srgang/scalabrad/scalabrad-web-server-2.0.5/
+ExecStart=/home/srgang/scalabrad/scalabrad-web-server-2.0.5/bin/labrad-web --host 0.0.0.0
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
+```
+
+/etc/systemd/systemd/labrad-node.service:
+
+```bash
+[Unit]
+Description=labrad node
+After=network-online.target
+
+[Service]
+Type=simple
+User=srgang
+Group=srgang
+WorkingDirectory=/home/srgang/SrE/labrad_tools
+ExecStart=/usr/bin/python -m labrad.node
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
+```
+/etc/systemd/system/labrad-node.service.d/labrad-node.conf:
+
+```bash
+Environment="LABRADHOST=192.168.1.8"
+Environment="LABRADPASSWORD=698gang!"
+Environment="LABRADNODE=yeelmo"
+Environment="LABRAD_TLS=off"
+Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
+```
