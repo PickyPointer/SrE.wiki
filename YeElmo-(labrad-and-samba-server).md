@@ -203,6 +203,10 @@ Labrad should now be running.
 >> sudo pip install ipython
 >> sudo pip2 install service_identity 
 >> sudo apt-get install matplotlib   #I had issues installing this through pip
+>> sudo apt-get install python-qt4
+>> sudo pip install inflection
+>> pip install h5py
+>> pip install scipy
 ```
 
 For serial_server.  Note that the computer must be rebooted before srgang will have access to the dialout group (required for using serial_server):
@@ -222,6 +226,9 @@ For picoscope server.  Note that the computer must be rebooted before srgang wil
 >> sudo apt-get install picoscope
 >> sudo apt-get install libps3000a
 >> sudo pip2 install picoscope
+>> sudo usermod -aG pico srgang
+>> sudo cp /home/srgang/yedata/SrE/software/ps3000a.py /usr/local/lib/python2.7/dist-packages/picoscope
+# the last line installs a modified version of the ps3000a library for pico-python
 ```
 
 For okfpga server.  Again, I use an old version of the opal kelly library.
@@ -234,4 +241,8 @@ For okfpga server.  Again, I use an old version of the opal kelly library.
 >> ./install.sh #Install frontpanel software
 >> cp API/Python/ /usr/local/lib.python2.7/dist-packages/ok #Install python library "ok"
 ```
+2.  Configure labrad node "yeelmo".  This will cause certain servers to run in the background when the computer boots up:
+
+
+
 
