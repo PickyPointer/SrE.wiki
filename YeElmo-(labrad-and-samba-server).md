@@ -328,3 +328,5 @@ On YeOscarTheGrouch (Windows 10), add a .bat file on the desktop that executes t
 ```dos
 net use J: \\192.168.1.8\J /user:srgang <usual password with !>
 ```
+
+I also had to follow the instructions on [this page](https://tech.nicolonsky.ch/windows-10-1709-cannot-access-smb2-share-guest-access/) to get SMB to work in windows 10
