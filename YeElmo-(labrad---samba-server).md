@@ -9,6 +9,20 @@
 >> sync
 ```
 
-3.  Install Debian on YeElmo using the USB.
+3.  Install Debian on YeElmo using the USB.  Set up the username as srgang and use the usual user password.  When the computer restarted the desktop environment initially wouldn't load.  Ross did the following:
 
-4.  Initially, Debian needs a bit of configuring before we can make any progress.  
+```bash
+>> su
+>> sudo apt-get install gnome-shell
+>> systemctl disable gdm
+>> reboot
+```
+
+4.  Initially, Debian needs a bit of configuring before we can make any progress.  The first thing we did was install sudo and add ourself to the sudo group.  We found that this didn't take effect until we rebooted the computer:
+
+```bash
+>> su
+>> sudo apt-get install sudo
+>> usermod -aG sudo srgang
+>> reboot
+```
