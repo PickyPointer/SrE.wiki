@@ -55,13 +55,16 @@ cp -r labrad-node.service* /etc/systemd/system/
 
 2. Edit the /etc/systemd/system/labrad-node.service.d/labrad-node.conf file to define environment variables
 
-LABRADNODE = yeelmo (for this example)
+Environment="LABRADNODE = yecookiemonster" (for this example)
 
-LABRADHOST = yecookiemonster.colorado.edu
+Environment="LABRADHOST=192.168.1.8"
 
-LABRADPASSWORD = usual with ! at end
+Environment="LABRADPASSWORD = usual with ! at end"
 
-LABRAD_TLS = off
+Environment="LABRAD_TLS=off"
+
+Environment="PYTHONPATH=/home/srgang/SrE/labrad_tools/"
+
 
 3. If necessary edit /etc/systemd/system/labrad-node.service with the correct user, group name, and path to labrad-tools folder.
 
@@ -77,10 +80,9 @@ sudo systemctl enable labrad-node
 
 8.  add the following to ~/.bashrc 
 
-export LABRADNODE = yeelmo
+export LABRADNODE = yecookiemonster
 
-export LABRADHOST = yecookiemonster.colorado.edu
-
+export LABRADHOST = 192.168.1.8
 export LABRADPASSWORD = usual with ! at end
 
 export LABRAD_TLS = off
