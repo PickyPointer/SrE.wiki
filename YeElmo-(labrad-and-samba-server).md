@@ -319,9 +319,12 @@ writable = yes
 
 6. Now we should be serving the J drive over the network.  Lets configure some connections. 
 
-On YeCookieMonster, add the following to /etc/fstab
+On YeCookieMonster (ubuntu 18.04), add the following to /etc/fstab
 ```bash
 //192.168.1.8/J /home/yelab/J cifs credentials=/home/yelab/.smbcredentials,file_mode=0777,dir_mode=0777 0 0
 ```
 
-On YeOscarTheGrouch
+On YeOscarTheGrouch (Windows 10), add a .bat file on the desktop that executes the following command
+```dos
+net use J: \\192.168.1.8\J /user:srgang <usual password with !>
+```
