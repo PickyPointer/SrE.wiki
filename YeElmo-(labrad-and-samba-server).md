@@ -325,6 +325,13 @@ On YeCookieMonster (ubuntu 18.04), add the following to /etc/fstab
 //192.168.1.8/J /home/yelab/J cifs credentials=/home/yelab/.smbcredentials,file_mode=0777,dir_mode=0777 0 0
 ```
 
+add the following to the .smbcredentials file
+
+```bash
+username=srgang
+password=<usual with ! at end>
+```
+
 On YeOscarTheGrouch (Windows 10), add a .bat file on the desktop that executes the following command
 ```dos
 net use J: \\192.168.1.8\J /user:srgang <usual password with !>
