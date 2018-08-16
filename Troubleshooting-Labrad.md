@@ -65,6 +65,13 @@ Now all of the servers are running.  One may wish to open some clients as well. 
 3. labrad_tools/conductor/clients/clock_fiber_aom_control.py  #type hr_demod_frequency into the upper-right box
 4. labrad_tools/current_controller/clients/blue_slave_control.py
 
+# Rebooting labrad
 
+Sometimes someone crashes one of the servers and we just can't get things running again.  It may be necessary to restart everything to get things working again.  First close any open labrad server or client running on YeBigBird or YeCookieMonster (or any other workstation) and close the conductor on YeElmo.  At this point, ssh onto YeElmo and restart the labrad manager and labrad node as follows:
 
-sudo systemctl restart labrad-manager.service
+```bash
+>> sudo systemctl restart labrad-manager.service
+>> sudo systemctl restart labrad-node.service
+```
+
+Then follow the instructions in the first section for starting up labrad.
