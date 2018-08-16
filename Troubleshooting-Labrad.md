@@ -36,6 +36,35 @@ If the "abcd" and "e" devices aren't listed as "active", the sequencer needs to 
 In [5]: cxn.node_yeelmo.restart('sequencer')
 ```
 
-Check list_devices() again to make sure that 
+Check list_devices() again to make sure that the sequencer has initialized properly.  Once this is complete, it is time to start the conductor server on YeElmo.  I don't include this device in autostart because it is useful to run it separately so we can monitor any output messages.  I typically ssh to YeElmo from YeBigBird and leave the conductor terminal running on the right side of the screen so we can keep an eye on the output.  To ssh to YeElmo, open a terminal on YeBigBird and type "elmo" and hit enter.  Enter the usual password then do the following:
+
+```bash
+cd SrE/labrad_tools/conductor
+python conductor.py
+```
+
+The conductor should now be running.  Open up another terminal tab and ssh to YeElmo again and enter the following:
+
+```bash
+>> cd SrE/labrad_tools/systemd
+>> ./labrad-node-journal
+```
+
+This will open a monitor program that will output any messages from any server running on the YeElmo labrad node.  Now labrad should be up and running.  We also want to start the plotter server to plot data from our experiment.  Currently this server needs to be run from YeCookieMonster since that computer is running an apache server to post the plots online.  On YeCookieMonster:
+
+```bash
+>> labrad
+>> cd plotter
+>> python plotter.py
+```
+
+Now all of the servers are running.  One may wish to open some clients as well.  We often use the following:
+
+1. labrad_tools/sequencer/clients/sequencer_control.py
+2. labrad_tools/pmt/clients/pmt_client.py
+3. labrad_tools/conductor/clients/clock_fiber_aom_control.py  #type hr_demod_frequency into the upper-right box
+4. labrad_tools/current_controller/clients/blue_slave_control.py
+
+
 
 sudo systemctl restart labrad-manager.service
