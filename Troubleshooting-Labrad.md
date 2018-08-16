@@ -21,14 +21,14 @@ Out[3]:
  'rf',
  'sequencer',
  'serial']
-'''
+```
 
 Typically, all of the servers listed above except the sequencer start without issue.  Sometimes the sequencer won't initiallize its devices properly and requires an additional restart.  This happens when the sequencer server attempts to start and the okfpga server hasn't finished initializing the fpga devices.  Enter the following:
 
-'''python
+```python
 In [4]: cxn.sequencer.list_devices()
 Out[4]: '{"active": ["abcd", "e"], "configured": ["abcd", "e", "f", "g"]}'
-'''
+```
 
 If the "abcd" and "e" devices aren't listed as "active", the sequencer needs to be restarted as follows:
 
