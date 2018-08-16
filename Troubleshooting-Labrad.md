@@ -39,8 +39,8 @@ In [5]: cxn.node_yeelmo.restart('sequencer')
 Check list_devices() again to make sure that the sequencer has initialized properly.  Once this is complete, it is time to start the conductor server on YeElmo.  I don't include this device in autostart because it is useful to run it separately so we can monitor any output messages.  I typically ssh to YeElmo from YeBigBird and leave the conductor terminal running on the right side of the screen so we can keep an eye on the output.  To ssh to YeElmo, open a terminal on YeBigBird and type "elmo" and hit enter.  Enter the usual password then do the following:
 
 ```bash
-cd SrE/labrad_tools/conductor
-python conductor.py
+>> cd SrE/labrad_tools/conductor
+>> python conductor.py
 ```
 
 The conductor should now be running.  Open up another terminal tab and ssh to YeElmo again and enter the following:
