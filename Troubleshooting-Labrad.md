@@ -50,7 +50,7 @@ The conductor should now be running.  Open up another terminal tab and ssh to Ye
 >> ./labrad-node-journal
 ```
 
-This will open a monitor program that will output any messages from any server running on the YeElmo labrad node.  Now labrad should be up and running.  We also want to start the plotter server to plot data from our experiment.  Currently this server needs to be run from YeCookieMonster since that computer is running an apache server to post the plots online.  On YeCookieMonster:
+This will open a monitor program that will output any messages from any server running on the YeElmo labrad node.  Now labrad should be up and running.  We also want to start the plotter server to plot data from our experiment.  Currently this server is run from YeCookieMonster since that computer is running an apache server to post the plots online and the conductor is configured to look for plotter data on YeCookieMonster.  On YeCookieMonster:
 
 ```bash
 >> labrad
