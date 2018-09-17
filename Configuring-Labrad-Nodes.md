@@ -3,7 +3,7 @@
 
 LABRADNODE = yesr1 (for this example)
 
-LABRADHOST = yecookiemonster.colorado.edu
+LABRADHOST = 192.168.1.8  (IP for yeelmo on sesame street network)
 
 LABRADPASSWORD = usual with ! at end
 
