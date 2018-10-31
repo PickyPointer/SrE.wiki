@@ -1,4 +1,4 @@
-'''python
+```python
 In [9]: r = cxn.registry
 
 In [10]: r.dir()
@@ -36,4 +36,4 @@ In [16]: r.get('directories')
 Out[16]: ['/home/srgang/SrE/labrad_tools/']
 
 In [17]: r.set('directories', ['/home/srgang/labrad_tools'])
-'''
+```
