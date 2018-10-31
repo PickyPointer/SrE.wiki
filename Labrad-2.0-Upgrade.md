@@ -1,4 +1,4 @@
-'''
+'''python
 In [9]: r = cxn.registry
 
 In [10]: r.dir()
