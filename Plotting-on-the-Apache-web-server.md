@@ -1,4 +1,4 @@
-# Setting up the server on YeCookieMonster
+# Setting up the server on YeCountVonCount
 This is relatively straightforward
 
 1. Install the Apache server
